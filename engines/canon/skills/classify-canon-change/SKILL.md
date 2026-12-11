@@ -22,7 +22,7 @@ description: Classify a production-time Canon change as A Enrichment, B Closure,
 
 # Boundary
 
-This Canon-specific A-D model supersedes the source repository's generic change A-E taxonomy for this engine.
+Apply classes A–D to production-time Canon proposals. A classification alone never authorizes a change.
 
 ## Execution contract
 

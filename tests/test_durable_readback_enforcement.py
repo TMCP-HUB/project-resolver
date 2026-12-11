@@ -233,7 +233,7 @@ class DurableReadbackEnforcementTest(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tempdir:
             value = transition_bundle()
             assignment, result = _declare(value, "report")
-            _bind(result, ("report", "not-a-56-b-ref"))
+            _bind(result, ("report", "invalid-durable-ref"))
             port = LocalFileDurableReferencePort(tempdir, SOR)
             resolved = resolve_transition(value, durable_port=port)
             self.assertEqual((resolved["control_state"], resolved["reason"]),

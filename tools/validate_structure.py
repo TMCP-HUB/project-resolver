@@ -14,7 +14,6 @@ ROOT_REQUIRED = [
     "SYSTEM_MANIFEST.yaml",
     "ROUTER.md",
     "BOOTSTRAP.md",
-    "ARCHITECTURE_MIGRATION_MAP.md",
     "kernel/RESEARCH_MACHINE_ONLY_CONSTITUTION.md",
     "contracts/EXECUTABILITY_CONTRACT.md",
     "contracts/ASSIGNMENT_COMPILATION_CONTRACT.md",
@@ -307,10 +306,10 @@ def validate() -> list[str]:
         if not (ROOT / rel).is_file():
             fail(errors, f"missing root control file: {rel}")
 
-    # Old global runtime discovery surfaces must be gone from the active root.
+    # Discovery belongs to the selected namespace, never the repository root.
     for rel in [".agents", ".codex", "SKILLS_INDEX.md"]:
         if (ROOT / rel).exists():
-            fail(errors, f"legacy ordinary runtime surface still active at root: {rel}")
+            fail(errors, f"global runtime discovery surface at root: {rel}")
 
     system_manifest = (ROOT / "SYSTEM_MANIFEST.yaml").read_text(encoding="utf-8")
     for rel in re.findall(r"manifest_path:\s*([^\s]+)", system_manifest):
@@ -336,9 +335,8 @@ def validate() -> list[str]:
         fail(errors, "Research Engine is not materialized as an available engine")
 
     router = (ROOT / "ROUTER.md").read_text(encoding="utf-8")
-    for forbidden in [".agents/skills", "archive/legacy-codex/SKILLS_INDEX.md"]:
-        if forbidden in router:
-            fail(errors, f"router points to forbidden global/legacy discovery surface: {forbidden}")
+    if ".agents/skills" in router:
+        fail(errors, "router points to forbidden global discovery surface: .agents/skills")
     if "kernel/RESEARCH_MACHINE_ONLY_CONSTITUTION.md" not in router:
         fail(errors, "router does not apply Research machine-only constitutional precedence")
 
@@ -499,10 +497,6 @@ def validate() -> list[str]:
                 fail(errors, f"pattern lost optional Solution Pattern classification: {pattern.name}")
 
     errors.extend(validate_software_skill_index(ROOT))
-
-    legacy_factory = ROOT / "archive/legacy-codex/LOCALFLOW_FACTORY.md"
-    if not legacy_factory.is_file():
-        fail(errors, "legacy LOCALFLOW_FACTORY.md was not preserved in archive")
 
     errors.extend(validate_executability_gate(ROOT))
     errors.extend(validate_research_machine_only_gate(ROOT))

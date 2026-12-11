@@ -2,7 +2,7 @@
 
 ## Authority and scope
 
-Owner direction, 2026-11-07: the current name is **Strategy 2030**, not Strategy 2050. This is the overarching product-development strategy in Resolver. It guides product foundations, architecture, planning and delivery; it does not replace Owner authority, accepted product Canon, authorization, security boundaries or independent verification.
+**Strategy 2030** guides product foundations, architecture, planning and delivery. Apply it within the project owner's decisions, accepted Canon, security boundaries and independent verification requirements.
 
 The product's domain capabilities, data and business contracts are primary. All interfaces are secondary projections or adapters. A website, admin panel, mobile UI or chat surface must not be the only owner of a business operation. Secondary does not mean dispensable: retain required usability, accessibility and existing user workflows.
 
@@ -23,7 +23,7 @@ Use actual crawler/indexing requirements and inspect the delivered HTML/content 
 
 A2A implementation is a strategy-wide requirement for applicable agent-enabled products, not an optional aspiration. Product planning must include the real independent-agent capabilities, existing or planned A2A boundary and a bounded implementation stage. An unimplemented applicable A2A requirement remains open; writing an Agent Card or saying “agent-ready” does not satisfy it.
 
-Use the existing a2a-agent-interoperability skill for actual discovery, messages, tasks, auth and evidence. Keep MCP tool/data access distinct from A2A communication between independent agents. Internal subagents and ordinary HTTP APIs are not automatically A2A. A documentation-only repository or unrelated repair does not need a dummy A2A server; applicability and any deferred product rollout belong in the existing plan/result, not a new approval ceremony.
+Use the [A2A interoperability skill](../engines/production/software/skills/a2a-agent-interoperability/SKILL.md) for actual discovery, messages, tasks, auth and evidence. Keep MCP tool/data access distinct from A2A communication between independent agents. Internal subagents and ordinary HTTP APIs are not automatically A2A. A documentation-only repository or unrelated repair does not need a dummy A2A server; applicability and any deferred product rollout belong in the existing plan/result, not a new approval ceremony.
 
 Advertise real capabilities only. Compatibility and completion claims require the applicable protocol/binding and exact implementation or runtime evidence. This strategy alone does not authorize contacting a third party, provisioning infrastructure or deploying a product.
 
@@ -38,7 +38,7 @@ Advertise real capabilities only. Compatibility and completion claims require th
 
 These are different layers, not interchangeable names. No absence of a suitable site-to-agent approach has been established merely because there is no single universal standard with that exact name. Browser support and protocol versions must be checked for each actual integration.
 
-The Owner's conditional direction is retained: if existing approaches cannot cover the required site-to-agent capability, create a distinct project in a separate repository for that demonstrated gap. First state the exact missing capability and how existing approaches fall short. Prefer an interoperable extension/profile or implementation over an invented competing wire protocol. Do not create a redundant repository or claim standard status, novelty or universal adoption without evidence. This Resolver change creates no separate protocol repository.
+First identify the exact missing capability and explain where existing approaches fall short. If they cannot cover the requirement, scope a distinct project in a separate repository for that demonstrated gap. Follow the [resource authorization rules](../contracts/OWNER_RESOURCE_AUTHORITY_CONTRACT.md) before provisioning. Prefer an interoperable extension or profile over a competing wire protocol. Avoid redundant repositories and unsupported claims of standard status, novelty or universal adoption.
 
 ## Applying the strategy without another bureaucracy
 

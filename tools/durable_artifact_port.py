@@ -1,4 +1,4 @@
-"""Provider-neutral durable materialization/readback port for #56-B.
+"""Provider-neutral durable materialization and readback port.
 
 The universal surface uses only an opaque system-of-record reference, an opaque
 output identity, exact payload bytes, and an opaque durable artifact reference.
@@ -103,7 +103,7 @@ class ReadbackObservation:
 
 
 class DurableArtifactPort(Protocol):
-    """Provider-neutral #56-B materialization/readback boundary."""
+    """Store a payload and retrieve it by its durable reference."""
 
     def materialize(
         self,

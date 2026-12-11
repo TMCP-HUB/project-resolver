@@ -83,7 +83,7 @@ The Canon Engine owns the first boundary only.
 - **C — PRODUCTION-REQUIRED CANONICAL CHANGE:** production exposes a change required for coherent realization; affected production pauses until explicit Canon authority resolves it.
 - **D — CORE CHANGE / RETCON:** changes or contradicts protected/core Canon. This is a controlled stop/gate, never a silent production mutation.
 
-These classes are Canon-specific and do not inherit the historical source repository's generic A–E change taxonomy.
+Use the [Canon change classification skill](skills/classify-canon-change/SKILL.md) to assess each proposal. Classification alone grants no authority to change Canon.
 
 ## Durable artifacts
 
@@ -99,11 +99,11 @@ Shared Project Resolver artifact/state/authority contracts remain normative; Can
 
 ## Roles
 
-This migration creates no Canon personality or permanent agent role. Existing reusable roles are sufficient:
+Canon uses the [shared roles](../../roles/MANIFEST.yaml).
 
-- `roles/executor/ROLE.md` performs bounded Canon work when the assignment authorizes it;
-- `roles/control-director/ROLE.md` consumes results and manages gates/continuation within its authority;
-- `roles/control-verifier/ROLE.md` remains owned by Verification Engine for independent claim verification.
+- The [Executor](../../roles/executor/ROLE.md) performs the authorized Canon work.
+- The [Control Director](../../roles/control-director/ROLE.md) reviews results and coordinates the next authorized step.
+- The [Verifier](../../roles/control-verifier/ROLE.md) checks assigned claims independently through the Verification Engine.
 
 ## Progressive disclosure
 

@@ -14,7 +14,7 @@ roles:
 # Executor never merges or independently verifies its own work.
 # Director delegates mutation and alone owns authorized promotion/merge.
 # Independent Verification needs an actually distinct instance when required.
-# See current role contracts and Owner authority in #4 and #12; no additional role engine is introduced.
+# Apply the contracts listed above within the project owner's authorized scope.
 
 # Documented host/instance roles, not a mechanical host attestation gate.
 # The Work Director instance never executes its own Software changes.

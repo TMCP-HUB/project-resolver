@@ -1,8 +1,8 @@
 """Repository-backed physical realization of an admitted project topology.
 
 Reference filesystem realization with staged initial publication, bounded
-extension and exact-reference updates. It reuses the generic #56 durable port;
-callers still require their existing workflow's authority for every mutation.
+extension and exact-reference updates. It uses the durable artifact port.
+Callers still require their workflow's authority for every mutation.
 Local file readback alone does not prove publication to GitHub or Drive.
 """
 from __future__ import annotations

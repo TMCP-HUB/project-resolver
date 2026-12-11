@@ -86,7 +86,7 @@ For a Cloudflare Workers/D1/KV/Queues application, check the already-used provid
 
 ## External methodology and ownership
 
-- User-supplied web optimization checklist (2026-11-08) is a **menu of candidate optimizations**, not an instruction to implement all of them.
+- Select only the remedies supported by the observed bottleneck or a specific hypothesis in the [optimization decision guide](#optimization-decision-guide).
 - [Matt Pocock's engineering skills](https://github.com/mattpocock/skills/tree/4ae2317ddb22b046e26455e4f9c9b3aaaf62212d/skills/engineering) inform constrained design/diagnosis/review methods, not a required TDD or agent orchestration pipeline.
 - See [Software Engine external-method map](../../docs/EXTERNAL_SKILL_METHODS.md) for ownership and source references. Do not vendor or execute external skill libraries as a side effect.
 

@@ -1,14 +1,10 @@
-# Durable Artifact Port Contract — 56-B
+# Durable Artifact Port Contract
 
-This contract materializes the provider-neutral durable materialization and independent readback seam owned by parent issue #56.
+The [durable artifact port](../tools/durable_artifact_port.py) provides a common interface to save an exact payload and read it back independently. Its reference backend uses local files. To establish publication to GitHub, Google Drive, or another provider, use evidence from the actual destination.
 
-It is deliberately smaller than a storage subsystem. It defines one portable boundary and one conformance backend. It does not select a real provider, create an Artifact/Storage Manager, or change Control/Verifier policy.
+## Assignment and result bindings
 
-**Current-state note:** this file defines the original **56-B port scope**, not the whole current runtime. The later 56-C enforcement is implemented in `tools/durable_readback_enforcement.py` and consumed by `tools/resolver_transition.py`; current Control/Verifier rules are described in `protocols/artifacts.md`. Provider-neutral local/reference readback must not be represented as verified publication to GitHub, Google Drive or another live system of record.
-
-## Upstream A1 authority
-
-56-B consumes the merged A1 laws without redefining them:
+The [assignment](../schemas/assignment.schema.json) names the required outputs and their system of record. The [executor result](../schemas/executor-result.schema.json) binds each output to the reference returned by that system.
 
 ```text
 ASSIGNMENT.required_durable_outputs
@@ -22,7 +18,7 @@ DURABLE REF PRESENT
 DURABLE READBACK PROVEN
 ```
 
-The existing A1 assignment/result shapes remain valid.
+The [output contract](../tools/durable_output_contract.py) checks that every required output has a reference. The port resolves those references against the declared system of record.
 
 ## Mandatory distinctions
 
@@ -100,7 +96,7 @@ These are port outcomes only. They are not Control Director terminal states and 
 
 ## Stable exact identity
 
-56-B must expose enough deterministic identity for later 56-C enforcement.
+The port must expose a deterministic identity that Control can compare across independent reads.
 
 The reference implementation uses:
 
@@ -136,11 +132,9 @@ writer instance
 
 The backend fails closed for wrong system-of-record bindings, unknown refs, malformed refs, corrupt/read failures, and write failures.
 
-## 56-C boundary and current integration
+## How Control enforces readback
 
-**Historical 56-B boundary:** the port alone did not change `VERIFICATION_RESULT`, `resolve_transition()`, or Control advancement. At that stage, readback capability did not yet establish readback enforcement.
-
-**Current integrated behavior (56-C):** `evaluate_required_durable_readback()` independently resolves each assignment-required `COMPLETE` output via the declared port; `resolve_transition()` consumes that evaluation and the Verifier's matching exact readback proofs before advancing governed completion. This integration proves only the declared provider-neutral evidence boundary when the configured port actually supports it. It does not imply that every real provider adapter, in-place current-carrier workflow, or fresh-agent project continuation is implemented.
+For a result marked `COMPLETE`, [`evaluate_required_durable_readback()`](../tools/durable_readback_enforcement.py) resolves each required output through the configured port. Before advancement, [`resolve_transition()`](../tools/resolver_transition.py) compares those observations with the Verifier’s proofs for the same assignment, output, system of record, artifact reference and content digest. See the [artifact protocol](../protocols/artifacts.md#identity-and-provenance) for the exact binding rules and the separate evaluation of factual claims.
 
 ## GitHub Software candidate handoff is a distinct exact-state readback
 
@@ -166,16 +160,16 @@ declared. The GitHub reader must be backed by a live/current connector or
 provider source in production; the pure function accepts a callback for
 deterministic reference/conformance tests only.
 
-## Non-goals of the 56-B port
+## Port boundaries
 
-The following describe what the **56-B port itself** does not implement or select; they are not claims that later Resolver work remains absent:
+Responsibilities outside the port include
 
 - GitHub, Google Drive, S3/R2/object-store, database, browser, or PAC adapters;
 - provider credentials or provider-specific ids in universal semantics;
 - a generic Artifact Manager, Storage Manager, Storage Engine, new Engine, or Director;
 - claim verification;
 - Control transition gating on readback;
-- #58 lifecycle/session semantics;
+- agent lifecycle and session management;
 - fresh-agent handoff contracts;
 - Architecture Health;
 - external execution tickets;

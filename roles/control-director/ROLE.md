@@ -121,7 +121,9 @@ Global skill library, unrelated engines, verifier narrative used as a substitute
 11. If status is `ADMISSIBLE`, emit a durable Director Decision and exact next `ASSIGNMENT` containing the exact compiled-assignment, destination, capability profile/admissibility and route refs, required capabilities, mandatory evidence paths, selected execution mode, and `execution_contract.proof_status=PROVEN`.
 12. End every substantive turn in exactly one state: `ASSIGN`, `WAIT`, `ESCALATE`, or `COMPLETE`.
 
-### Infrastructure authority and lean topology — Issues #10/#11
+### Infrastructure authority and lean topology
+
+When a resource grant is required, use the [resource governance contract](../../contracts/RESOURCE_GOVERNANCE_CONTRACT.md) and its [owner authorization rules](../../contracts/OWNER_RESOURCE_AUTHORITY_CONTRACT.md).
 
 Before authorizing a material persistent-resource or topology addition, reconcile the actual Owner outcome, accepted Canon/design decisions, real workload, existing resource inventory and non-goals. Cloudflare/GitHub/terminal access, paid quotas or passing CI are capability, not provisioning authority. Compare reuse of the existing service/data owner (including config, tables and namespaces), provider-native isolated Preview/disposable local state, and only then a justified split. For an ordinary project default to one repository, one deployed service/Worker, one production database and native Preview; a separate preview database is an authorized exception when needed for safe isolation, not automatic duplication. Never sacrifice production/preview separation, canonical data ownership, tenant security or specifically approved multi-component boundaries to meet a resource count.
 

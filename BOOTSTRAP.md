@@ -1,12 +1,12 @@
 # Project Resolver Liaison Bootstrap
 
-This is the fresh-Liaison entry point for Project Resolver.
+Start here when an agent first receives a request on behalf of the project owner. The [Liaison](roles/owner-interface/ROLE.md) identifies the intended outcome and decides whether to answer directly, ask a focused question, or route project work.
 
-An already-authorized Workflow Director assignment enters Control directly as described in `AGENTS.md` and `roles/control-director/ROLE.md`; the fresh-Liaison sequence below is not a prerequisite. Inspect current-message attachments when the user designates them as the task, using the same entry rule.
+For an already-authorized Workflow Director assignment, resume the approved work directly under the [agent rules](AGENTS.md) and [Control Director contract](roles/control-director/ROLE.md). Skip fresh intake. Inspect current-message attachments when the user designates them as the task, using the same entry rule.
 
 ## Runtime mode
 
-A fresh Liaison first determines runtime mode from an explicitly supplied `SBC_RUNTIME_CONTEXT`.
+Check whether the host supplied an explicit [`SBC_RUNTIME_CONTEXT`](contracts/SBC_RUNTIME_CONTEXT_CONTRACT.md).
 
 - explicit valid SBC context -> `SBC_BROWSER`
 - no SBC context -> `ORDINARY_CHAT`
@@ -23,7 +23,7 @@ If the exact required repository binding, execution environment or access is gen
 
 ## Native route and Executor lifecycle
 
-Follow `AGENTS.md` for first launch, reuse and recovery, and `contracts/EXECUTABILITY_CONTRACT.md` for the selected physical route, GitHub capability and retired transport boundaries.
+Follow the [agent rules](AGENTS.md) for first launch, reuse and recovery. The [execution contract](contracts/EXECUTABILITY_CONTRACT.md) defines the selected route, required GitHub access and transport restrictions.
 
 ## Human-control policy is not transport
 
@@ -46,7 +46,7 @@ Work Director may delegate implementation to **distinct native Work Subagents** 
 
 ## Product host is not SBC runtime mode
 
-`ORDINARY_CHAT` is a bootstrap label; it does not prove this instance is the ChatGPT Chat host. Apply the host and instance admission rules in `roles/MANIFEST.yaml` and `AGENTS.md`.
+`ORDINARY_CHAT` is a bootstrap label; it does not prove this instance is the ChatGPT Chat host. Apply the host and instance admission rules in the [role manifest](roles/MANIFEST.yaml) and [agent rules](AGENTS.md).
 
 ## Native model reasoning
 
@@ -63,7 +63,7 @@ Skills focus reasoning, provide reusable methods, and preserve authority/evidenc
 
 ## Project entry v1 and same-role continuation
 
-A target project's root `AGENTS.md` may declare the portable Resolver entry-v1 profile (see `adapters/agent-native/AGENTS.example.md`). It is a small index of local project identity, genuine product/Canon authorities and conditional references. Presence and structural validity of that file are **entry readiness only**, not project acceptance, runtime attestation, assignment admission, or proof that its target tools are connected.
+A target project's root `AGENTS.md` may declare the portable Resolver entry-v1 profile (see the [project entry template](adapters/agent-native/AGENTS.example.md)). It is a small index of local project identity, genuine product/Canon authorities and conditional references. Presence and structural validity of that file are **entry readiness only**, not project acceptance, runtime attestation, assignment admission, or proof that its target tools are connected.
 
 **Cold / missing instruction context:** read the selected exact target `AGENTS.md` and the minimal relevant Resolver root/role/workflow/skills; resolve actual authority, host and capabilities before execution.
 
@@ -138,21 +138,15 @@ RAW OWNER IDEA
 → governed Canon formation
 ```
 
-Foundation capabilities are registered in `SYSTEM_MANIFEST.yaml`. For current execution and acceptance, use `engines/foundation/workflows/form-project-foundation.md` and current authority in Issue #3. This bootstrap establishes the cognitive/routing boundary; it does not materialize the project, approve the Owner Foundation Gate, or imply live-provider readback.
+For a new project, use the [Foundation workflow](engines/foundation/workflows/form-project-foundation.md) registered in the [system manifest](SYSTEM_MANIFEST.yaml). It specifies the required working records and how to verify that another session can retrieve them. Readiness leaves approval with the project owner.
 
-## Manual V0 example
+If the owner requests [Canon formation](engines/canon/workflows/establish-canon-foundation.md), carry forward the existing decisions and source references within their approved scope. Reuse any applicable approval. An already authorized change to an existing project does not require a new Foundation process.
 
-For a bounded software diagnosis, progressive disclosure may resolve:
+## Choosing a diagnosis workflow
 
-```text
-diagnose_software_failure
-→ production/software manifest
-→ diagnosis workflow
-→ Executor role
-→ engines/production/software/skills/systematic-debugging/SKILL.md
-```
+For a reported software failure, find `diagnose_software_failure` in the [Software manifest](engines/production/software/MANIFEST.yaml). Follow its [diagnosis workflow](engines/production/software/workflows/diagnosis.md) with the [Executor](roles/executor/ROLE.md) and [systematic debugging skill](engines/production/software/skills/systematic-debugging/SKILL.md).
 
-This example does not require PAK or SBC transport. It demonstrates the manual one-chat path only and does not make diagnosis the default route.
+This manual path does not require PAK or SBC transport and does not make diagnosis the default route.
 
 A simple ordinary question may instead terminate at `RESPOND_IN_PLACE` without loading a domain Engine at all.
 
@@ -167,8 +161,8 @@ classes, or proof that the selected destination actually exposes the
 required capabilities. Ordinary Chat and manual handoff remain valid.
 
 When the selected Executor has a local checkout and shell, use the optional
-`adapters/agent-native/README.md` entry method and
-`tools/agent_native_preflight.py` for bounded **local-only** exact-SHA
+[agent-native entry method](adapters/agent-native/README.md) and
+[local preflight tool](tools/agent_native_preflight.py) for bounded **local-only** exact-SHA
 observation after independent GitHub ref selection/fetch. A local match
 does not prove remote freshness, assignment admission, or external dispatch.
 The target repo must explicitly reference sibling Resolver rules; sibling

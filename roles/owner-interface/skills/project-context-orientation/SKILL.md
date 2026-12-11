@@ -105,14 +105,14 @@ Use when the request requires one or more of:
 
 When routing appears necessary, reason only far enough to identify the plausible owned domain before progressive disclosure continues.
 
-Examples:
-
-- raw idea intended to become a project -> Foundation / Project Formation ownership under #53;
-- software implementation or diagnosis -> Software Engine;
-- external factual uncertainty material to a project decision -> Research candidate, but Research only when the uncertainty actually requires evidence;
-- independent claim checking -> Verification;
-- governed project truth formation/change -> Canon, after the appropriate Foundation/authority boundary;
-- genuine Owner/K0 decision -> Owner Interface decision path rather than an executor route.
+| Request | Relevant area |
+| --- | --- |
+| Develop an idea into a project | [Foundation](../../../../engines/foundation/workflows/form-project-foundation.md) |
+| Implement or diagnose software | [Software](../../../../engines/production/software/MANIFEST.yaml) |
+| Resolve an external uncertainty that requires evidence for a project decision | [Research](../../../../engines/research/MANIFEST.yaml) |
+| Check a claim independently | [Verification](../../../../engines/verification/MANIFEST.yaml) |
+| Establish or revise accepted project decisions within the applicable Foundation and authority boundaries | [Canon](../../../../engines/canon/MANIFEST.yaml) |
+| Obtain a genuine Owner/K0 decision | [Owner Interface](../../ROLE.md) |
 
 Do not force all useful reasoning into one of these domains. Native reasoning remains available before and between governed transitions.
 

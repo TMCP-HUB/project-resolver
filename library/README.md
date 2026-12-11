@@ -1,5 +1,5 @@
 # Skill Library Maintenance
 
-`library/` owns reusable skill-library maintenance, not project production work. [Skill authoring](skills/skill-authoring/SKILL.md) and its [template](templates/SKILL_TEMPLATE.md) live here so no production engine privately owns the definition of a reusable skill.
+Use the [authoring procedure](skills/skill-authoring/SKILL.md) and [template](templates/SKILL_TEMPLATE.md) when adding or maintaining a reusable skill. Put the skill in the namespace that owns the work and link it from that namespace's existing index or manifest.
 
-This library preserves the existing authoring procedure. Optional Skill Behavior Verification remains a conditional capability candidate, **not** an implemented universal gate or permission to add tests without an actual task requirement.
+For project work, follow the [router](../ROUTER.md) and load only the selected skills. Choose any additional behavior checks according to the task and its evidence requirements.
