@@ -1,12 +1,7 @@
-# Project Resolver v0.2.0
+# Project Resolver v0.2.1
 
-First public, beginner-oriented packaged release of Project Resolver under the TMCP Hub organization.
+The [public guide](https://github.com/TMCP-HUB/project-resolver/blob/v0.2.1/docs/REFERENCE.md) explains how to start from a phone, browser or coding client, choose permissions and resume work in a new session. The instructions now point to public contracts and workflows without requiring access to private project records.
 
-- **Install one skill** for compatible agents via `npx skills add TMCP-HUB/project-resolver --skill project-resolver`.
-- **Portable ChatGPT plugin ZIP:** `project-resolver-plugin-v0.2.0.zip`, with both manifests and the `project-resolver` and `setup` skills.
-- **Claude Code / Cursor / Codex:** Agent Skills-compatible portable entry; the actual host must still have tools and permissions to execute tasks.
-- **Documentation:** a much shorter README, before/after diagram, deeper reference retained separately, and a social preview image.
-- **Working assets:** ordinary static/binary files are editable by default; history/checksum immutability belongs only to a specifically applicable contract.
-- **Licensing:** Apache 2.0, with existing NOTICE and trademark policy.
+The portable skill links to [eight new optional references](https://github.com/TMCP-HUB/project-resolver/blob/v0.2.1/engines/production/software/docs/EXTERNAL_SKILL_METHODS.md) for Corey Haines Marketing Skills, Metricool, Blender Skills, HyperFrames, HTML Video, OpenMotion, FFmpeg Skill and Higgsfield. No third-party code is bundled or automatically installed. Review external instructions, licenses, permissions, data access and potential charges before use.
 
-The ZIP contains **instructions**, not an installed external execution service, API keys, or a scheduler. Acceptance and verification remain distinct from code implementation. See the [README](https://github.com/TMCP-HUB/project-resolver#readme).
+The ChatGPT plugin archive `project-resolver-plugin-v0.2.1.zip` contains both manifests and the `project-resolver` and `setup` skills. Import it through Plugin Creator if available on your account. Your client supplies model access, GitHub permissions and any tools for execution or delegation.
