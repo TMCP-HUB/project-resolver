@@ -1,127 +1,75 @@
 # Project Resolver
 
-**Your AI agent says “done.” But where is the PR, who checked it, and did it meet the actual goal?**
+**Change agents without losing the decisions behind your project.**
 
-Project Resolver is an **open-source operating method for AI-assisted projects**: keep the owner's decisions, hand work to capable agents, capture a real GitHub result, and review the evidence before calling it finished. It uses the tools you already have — not a new hosted agent service.
+Project Resolver is an open-source workflow for AI-assisted projects. Give your agent the goal and the work already in progress. Resolver guides it to check what changed, preserve your decisions and leave the next agent a precise starting point.
 
 [![Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue)](LICENSE.md)
 [![GitHub release](https://img.shields.io/github/v/release/TMCP-HUB/project-resolver)](https://github.com/TMCP-HUB/project-resolver/releases)
 [![Agent Skills](https://img.shields.io/badge/Agent%20Skills-compatible-2fd4b7)](plugins/project-resolver/skills/project-resolver/SKILL.md)
 
-![Illustrated comparison of a vague agent completion claim with a scoped assignment, a published PR and an independent review](assets/workflow-example.png)
+[Start from your phone](docs/REFERENCE.md#phone-or-web) · [Install](#install-in-one-command) · [Find a skill](#find-the-right-skill) · [External skills](#external-skills) · [Full guide](docs/REFERENCE.md)
 
-## The difference
+## Start with your own project
 
-| Without a delivery method | With Project Resolver |
-| --- | --- |
-| “Done.” No clear definition of done. | The requested outcome and accepted decisions stay in scope. |
-| “I changed it locally.” No durable result. | The actual branch/PR and commit identify what changed. |
-| “Tests passed.” No evidence of the user's real goal. | Claim-specific checks and an independent reviewer when required. |
-| Every new agent starts from scratch. | GitHub records and focused handoffs preserve continuity. |
+1. **Choose an entry point.** On a phone or in a browser, ask a chat with repository access to use the [Project Resolver skill](plugins/project-resolver/skills/project-resolver/SKILL.md). With remote execution available, you can work without a terminal or a local checkout. For a coding client, see [installation](#install-in-one-command).
+2. **Point to your work.** Share the target repository, existing Issue or PR, and the result you want. Include any decisions missing from those records, what may change and how you will judge the result.
+3. **Follow the work.** For a code change, look for the published branch or PR, its exact commit, what was checked and what remains open. Implementation, verification and product acceptance are separate decisions.
+4. **Resume in another session.** Give the next agent the [handoff](docs/REFERENCE.md#resume-work). It can check the current revision against the last confirmed state and continue from there.
 
-**Start simple.** Resolver does not require multiple agents for every request. It introduces bounded roles, skills, and checks only when the task needs them.
+For a question or a review, read access may be enough. Your client provides the tools and permissions for editing, running checks, delegating work and publishing. Resolver itself runs no hosted agents or background scheduler.
 
 ## Install in one command
 
-For **Claude Code, Cursor, Codex, and other compatible Agent Skills clients**, run this in the project where you want to use the skill (Node.js/npx required):
+For Claude Code, Cursor, Codex or another compatible Agent Skills client, use [Node.js 22.20 or later and the skills CLI](https://github.com/vercel-labs/skills). Run this in your project and select your client when prompted.
 
 ```bash
 npx skills add TMCP-HUB/project-resolver --skill project-resolver
 ```
 
-The installer lets you choose the target agent. For a non-interactive example:
+This installs **one skill**, `project-resolver`. The agent reads additional methods as the task requires. Client support for independent workers, GitHub writes and remote execution varies. See [requirements and permissions](docs/REFERENCE.md#requirements-and-cost).
 
-```bash
-npx skills add TMCP-HUB/project-resolver --skill project-resolver -a claude-code -y
-```
+**ChatGPT with Plugin Creator** can use the plugin ZIP from [Releases](https://github.com/TMCP-HUB/project-resolver/releases). The [package](plugins/project-resolver/) includes both `setup` and `project-resolver`. Follow the [import guide](docs/REFERENCE.md#plugin-package) or [use the source directly](docs/REFERENCE.md#full-source).
 
-You can also [browse the skill source](plugins/project-resolver/skills/project-resolver/SKILL.md) or clone this repository and give an agent its [`AGENTS.md`](AGENTS.md). The source can be read without an account or installer.
+## Find the right skill
 
-**ChatGPT plugin:** Download `project-resolver-plugin-v0.2.0.zip` from [Releases](https://github.com/TMCP-HUB/project-resolver/releases), then import the package through **Plugin Creator** if your account has that feature. The same files are under [`plugins/project-resolver/`](plugins/project-resolver/). Updating an owned private plugin can reuse its identity rather than create duplicates. Plugin Creator access is separate from model and GitHub permissions.
+Choose by task. Agents start with the [entry rules](AGENTS.md), [system manifest](SYSTEM_MANIFEST.yaml) and [router](ROUTER.md), then load just the role, workflow and skills they need. Optional patterns apply only when their assumptions fit.
 
-Installation gives your agent **instructions**, not GitHub credentials, a live worker, or independent verification by magic. Connect the tools you actually need.
+| Your task | Entry point | Skills |
+| --- | --- | --- |
+| Form a project | [Foundation manifest](engines/foundation/MANIFEST.yaml) | [Foundation skills](engines/foundation/skills/) |
+| Record and reconcile project decisions | [Canon manifest](engines/canon/MANIFEST.yaml) | [Canon skills](engines/canon/skills/) |
+| Research and reconcile findings | [Research manifest](engines/research/MANIFEST.yaml) | [Research skills](engines/research/skills/) |
+| Plan, build, diagnose and review software | [Software manifest](engines/production/software/MANIFEST.yaml) | [Software skills and optional patterns](engines/production/software/SKILLS_INDEX.md) |
+| Verify a completion claim | [Verification manifest](engines/verification/MANIFEST.yaml) | [Verification skills](engines/verification/skills/) |
+| Assess authority, evidence and execution | [Kernel](kernel/README.md) | [Shared control skills](kernel/skills/) |
+| Understand and present an owner's decisions | [Owner Interface role](roles/owner-interface/ROLE.md) | [Owner Interface skills](roles/owner-interface/skills/) |
+| Preserve context and hand off work | [Context assembly](protocols/context-assembly.md) | [Continuity skills](protocols/skills/) |
+| Maintain a reusable skill | [Library maintenance](library/README.md) | [Skill authoring](library/skills/skill-authoring/SKILL.md) |
 
-## Try a real task
+## External skills
 
-Give your agent this short objective, substituting your own repository and goal:
+The [external methods map](engines/production/software/docs/EXTERNAL_SKILL_METHODS.md) explains when to consult third-party projects, which tools and accounts they require and where charges may apply.
 
-```text
-Use Project Resolver from https://github.com/TMCP-HUB/project-resolver.
-Target: OWNER/REPO
-Goal: Fix the requested outcome while preserving decisions already made.
-Reuse the existing Issue/PR and implementation. Do not add unrelated work.
-Publish the actual GitHub candidate and report its exact commit.
-Separate implementation from any review or acceptance that is required.
-```
+- [Marketing and publishing](engines/production/software/docs/EXTERNAL_SKILL_METHODS.md#marketing-and-publishing) covers Corey Haines’ Marketing Skills for strategy, SEO and content, plus Metricool for analytics and scheduling.
+- [Video and 3D](engines/production/software/docs/EXTERNAL_SKILL_METHODS.md#video-and-3d) covers Higgsfield, HyperFrames, Blender Skills, FFmpeg Skill, HTML Video and OpenMotion.
 
-<details>
-<summary>What happens on a larger task?</summary>
-
-```text
-Owner goal and existing decisions
-       |
-       v
-Select relevant skills and bounded assignment
-       |
-       v
-Capable executor publishes a real GitHub PR
-       |
-       v
-Independent review of the exact candidate (when required)
-       |
-       v
-Authorized merge or next step
-```
-
-The agent's host, available tools, and permissions determine which steps it can actually perform. A CI success is not, by itself, final product acceptance.
-
-</details>
-
-## Real GitHub change, with evidence
-
-This repository is itself a public example of reviewable delivery. The [Apache 2.0 transition (PR #1)](https://github.com/TMCP-HUB/project-resolver/pull/1) records a real, bounded change to licensing, notices, and documentation. The [release packaging history](https://github.com/TMCP-HUB/project-resolver/commits/main/) and [Actions](https://github.com/TMCP-HUB/project-resolver/actions) provide further inspectable artifacts.
-
-The illustration above is **not** a screenshot of that PR. Private customer work is not published as a marketing case, and we do not claim an independent review for steps where the public record does not demonstrate one.
-
-## What it supports
-
-- **Owners and project leads:** maintain the outcome, scope, previously approved decisions, and an actionable handoff.
-- **Coding agents:** Claude Code, Codex, Cursor, and other Agent Skills-compatible tools can use the portable `project-resolver` skill. This is **skill compatibility**, not a claim that every host can run subagents or publish PRs.
-- **Teams delivering software:** GitHub branches, PRs, commits, bounded implementation, risk-based verification, and explicit completion states.
-- **Broader projects:** Foundation, Canon, Research, Software, and Verification methods, selected only as needed.
-
-No permanent daemon, hosted service, new agent framework, automatic background scheduler, or universal browser requirement is bundled.
+> **External sources have their own risks.** We are responsible for the instructions we publish here. Third parties control their own content, code, services and updates, which may contain vulnerabilities or malicious instructions. Resolver does not automatically load, install or run linked skills. [Review the source and permissions before use](engines/production/software/docs/EXTERNAL_SKILL_METHODS.md#security-and-responsibility).
 
 ## Documentation and distribution
 
 | Resource | Use |
 | --- | --- |
-| [Portable skill](plugins/project-resolver/skills/project-resolver/SKILL.md) | The entry point for compatible coding agents |
-| [Setup skill](plugins/project-resolver/skills/setup/SKILL.md) | First-time setup and local-only work |
-| [Architecture reference](docs/REFERENCE.md) | Existing engines, contracts, and deeper technical details |
-| [Agent rules](AGENTS.md) | Source-level boundaries and operating rules |
-| [Fresh project entry](BOOTSTRAP.md) | Start a fresh Liaison from the approved goal and establish the required context |
-| [Latest release](https://github.com/TMCP-HUB/project-resolver/releases) | Tagged source and downloadable private-plugin ZIP |
-| [Social preview art](assets/social-preview.png) | Share graphic (repository Settings upload needed to activate it) |
+| [User guide](docs/REFERENCE.md) | [First use](docs/REFERENCE.md#quick-start), [workflow](docs/REFERENCE.md#how-it-works), [updates and removal](docs/REFERENCE.md#update-or-remove), [troubleshooting](docs/REFERENCE.md#troubleshooting) |
+| [Portable skill](plugins/project-resolver/skills/project-resolver/SKILL.md) and [setup skill](plugins/project-resolver/skills/setup/SKILL.md) | Review the instructions your client will read |
+| [Agent rules](AGENTS.md) and [project entry](BOOTSTRAP.md) | Start a fresh Liaison session and identify the project's governing decisions |
+| [Technical reference](docs/REFERENCE.md#technical-reference) | Explore engines, contracts, schemas and Python tools |
+| [Releases](https://github.com/TMCP-HUB/project-resolver/releases) and [share graphic](assets/social-preview.png) | Get tagged source, the plugin ZIP or artwork for a project link |
 
-### Find the right skill
+[Report a problem](https://github.com/TMCP-HUB/project-resolver/issues/new) with the client, revision, expected outcome and observed behavior. Please remove sensitive data. [Contributions](docs/REFERENCE.md#contributing) are welcome.
 
-Browse the existing sections below for a method suited to your task. Agents follow the [agent entry rules](AGENTS.md), [system manifest](SYSTEM_MANIFEST.yaml) and [router](ROUTER.md), then load only the selected role, workflow, and skills; this navigation does not require loading every skill.
+## License
 
-| Task or responsibility | Existing entry | Skills |
-| --- | --- | --- |
-| Form a project | [Foundation manifest](engines/foundation/MANIFEST.yaml) | [Foundation skills](engines/foundation/skills/) |
-| Record and reconcile project decisions | [Canon manifest](engines/canon/MANIFEST.yaml) | [Canon skills](engines/canon/skills/) |
-| Research and reconcile findings | [Research manifest](engines/research/MANIFEST.yaml) | [Research skills](engines/research/skills/) |
-| Plan, build, diagnose, and review software | [Software manifest](engines/production/software/MANIFEST.yaml) | [Software skills and optional patterns](engines/production/software/SKILLS_INDEX.md) |
-| Verify a completion claim | [Verification manifest](engines/verification/MANIFEST.yaml) | [Verification skills](engines/verification/skills/) |
-| Reason about authority, evidence, and execution | [Kernel](kernel/README.md) | [Shared control skills](kernel/skills/) |
-| Understand and present an owner's decisions | [Owner Interface role](roles/owner-interface/ROLE.md) | [Owner Interface skills](roles/owner-interface/skills/) |
-| Preserve context and hand off work | [Context assembly](protocols/context-assembly.md) | [Continuity skills](protocols/skills/) |
-| Maintain a reusable skill | [Library maintenance](library/README.md) | [Skill authoring](library/skills/skill-authoring/SKILL.md) |
+[Apache License 2.0](LICENSE.md) · [NOTICE](NOTICE) · [Trademark policy](TRADEMARKS.md)
 
-The portable entry and setup skills are linked above. Optional patterns remain techniques to select when their assumptions fit, not additional root rules.
-
-**License:** [Apache License 2.0](LICENSE.md). See [NOTICE](NOTICE) and [trademark policy](TRADEMARKS.md). TMCP Hub is a project of TMC Movers LLC (North Carolina); developer: [SpillikinS](https://mixx.pages.dev).
-
-If you find a reproducible limitation, [open an issue](https://github.com/TMCP-HUB/project-resolver/issues/new) with the expected outcome and the actual behavior. Public contributions are welcome within the existing architecture.
+TMCP Hub is a project of TMC Movers LLC (North Carolina). Developed by [SpillikinS](https://mixx.pages.dev).

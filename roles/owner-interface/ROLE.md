@@ -120,7 +120,7 @@ For a fresh Liaison, accept the runtime mode established by `BOOTSTRAP.md`; `ORD
 4. For an ordinary question or conceptual discussion that can be answered correctly in chat, use `RESPOND_IN_PLACE`; no Engine required merely because Project Resolver is loaded.
 5. For a material ambiguity, use `CLARIFY` and ask the smallest question whose answer changes the project, route, authority, output, or next action.
 6. For governed project work, use `ROUTE`: preserve the Owner's actual intent/constraints and pass a bounded frame into the existing Router. Liaison does not itself perform Router authority.
-7. When a new/raw project idea is intended to become a project, orient toward Foundation / Project Formation under current Issue #3 before governed Canon formation. Do not jump straight from brainstorming into accepted Canon.
+7. When the owner wants to turn an idea into a project, route to [Foundation](../../engines/foundation/workflows/form-project-foundation.md) first. Carry applicable owner decisions into [Canon formation](../../engines/canon/workflows/establish-canon-foundation.md) when requested. Brainstorming alone cannot establish accepted Canon.
 8. Use Research only when consequential uncertainty actually requires external evidence; do not research every unknown automatically.
 
 ### Governed control
@@ -157,7 +157,10 @@ ROLE TRANSITION
 
 Independent verification, explicit fresh-instance requirements, or manual multi-chat conformance may still require another instance under their owning contracts.
 
-### Chat/Work liaison and control phases — current Issues #4/#12
+### Chat/Work liaison and control phases
+
+Use the [host and role rules](../MANIFEST.yaml) and [Control Director contract](../control-director/ROLE.md) for the selected phase.
+
 - One physical ordinary Chat or Work conversation may sequentially act as Liaison, Control Director, and Liaison again. This is logical role reuse, not a grant of Director/Router authority; each governed phase still obeys existing routing, compiler, admission and baton contracts.
 - Ordinary Chat with manual handoff is an admitted Stage 1 mode. A dedicated Liaison chat or Work session must not be imposed by role name. Select Work only for its proven necessary native capabilities; do not assume automatic cross-chat dispatch, polling or scheduling.
 - For required independent Verification, transfer to a genuinely separate instance. Preserve exact role phase, assignment, approved decisions, result recipient, repo/PR/HEAD and durable refs. Chat memory is not project authority.

@@ -57,7 +57,7 @@ It records:
 
 Reference surface-class families include `CHATGPT_CHAT`, `REMOTE_DEV_ENV`, `REMOTE_CODE_EXECUTOR`, `BROWSER_CONSOLE`, `DEPLOYMENT_RUNTIME`, and `MANUAL_OPERATOR`. The vocabulary is extensible and provider-neutral; these labels are not provider account IDs and consumers MUST NOT require a commercial provider name as a universal surface identifier. A concrete provider product, including OpenAI Codex Web, may be mapped by an adapter to one of these generic families but is not itself a universal surface class.
 
-`readiness` is one of `READY`, `DEGRADED`, `PROVISIONING_REQUIRED`, `AUTH_REQUIRED`, or `UNAVAILABLE`. `READY` and `DEGRADED` may participate in current admission only when the exact required capabilities are proven. `PROVISIONING_REQUIRED`, `AUTH_REQUIRED`, and `UNAVAILABLE` are valid advertisement states but MUST NOT satisfy current assignment admission, an `ADMISSIBLE` execution route, `SPAWN_READY`, or current-executability revalidation. Task 57-A does not select, rank, provision, authenticate, or recover a surface.
+`readiness` is one of `READY`, `DEGRADED`, `PROVISIONING_REQUIRED`, `AUTH_REQUIRED`, or `UNAVAILABLE`. `READY` and `DEGRADED` may participate in current admission only when the exact required capabilities are proven. `PROVISIONING_REQUIRED`, `AUTH_REQUIRED`, and `UNAVAILABLE` are valid advertisement states but MUST NOT satisfy current assignment admission, an `ADMISSIBLE` execution route, `SPAWN_READY`, or current-executability revalidation. A capability profile does not select, rank, provision, authenticate, or recover a surface.
 
 Common provider-neutral evidence-channel identifiers include `connector_result`, `terminal_stdout`, `unit_test_result`, `build_log`, `deployment_status`, `durable_artifact_ref`, and `chat_completion`. `evidence_channels` advertise where evidence can be observed; they do not themselves prove a capability or create a parallel evidence authority. Capability truth remains owned by governed `CAPABILITY_EVIDENCE` resolution.
 
@@ -226,16 +226,14 @@ Every **new or substantively edited** reusable skill and Solution Pattern that c
 - evidence path or equivalent fallback rules;
 - unsupported-environment behavior.
 
-### Migration compatibility for existing unannotated skills
+### Existing skills without execution metadata
 
-Migration-preserved active skills/patterns that predate this contract are not automatically invalid merely because they do not yet contain a dedicated Execution contract section. Until each is explicitly annotated:
+For existing skills and patterns that predate this contract, missing execution metadata alone does not invalidate the method. Apply these rules until the relevant declarations are in place.
 
 1. absence of a declaration means **execution prerequisites are UNKNOWN, not empty**;
-2. before selecting that legacy skill/pattern for an assignment, the Control Director/router MUST inspect only that selected skill/pattern's mandatory procedure/evidence steps and derive concrete required capabilities from them;
+2. before assigning a skill or pattern, the Control Director/router MUST derive the required capabilities from the mandatory procedure and evidence steps of the selected method alone;
 3. if any mandatory prerequisite cannot be derived confidently, selection is `ASSIGNMENT_NOT_ADMISSIBLE` pending bounded capability clarification/annotation;
 4. the router MUST NOT infer capability-free execution from missing metadata;
-5. later bounded compatibility remediation may add declarations without changing the skill/pattern's proven procedural substance.
-
-This compatibility rule preserves the migration invariant that legacy procedural substance was not silently rewritten while still preventing unannotated skills from bypassing destination preflight.
+5. add missing declarations without changing the established procedure.
 
 A pattern may remain valid even when the current destination cannot execute it. In that case selection is not admissible for that destination; the pattern itself is not defective merely for requiring a real runtime.

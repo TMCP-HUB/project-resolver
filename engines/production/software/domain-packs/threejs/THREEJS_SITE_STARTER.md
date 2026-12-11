@@ -1,45 +1,18 @@
-# Three.js Site Starter Bundle
+# Three.js project guidance
 
-Use this bundle for a new visual-heavy site such as an interactive product landing page.
+Use the sections that match your project. Keep the site's existing build commands, source assets, design decisions and delivery requirements in its own repository. If the project needs an explicit Resolver entry, adapt the [project entry template](../../../../../adapters/agent-native/AGENTS.example.md) and [repository rules](../../docs/PRODUCT_REPO_RULES.md) to the project's `AGENTS.md`. Reference the applicable skills here without copying the Resolver tree.
 
-## Copy these files first
+## Select the work
 
-### Always copy
+| Task | Where to start |
+| --- | --- |
+| Establish a new visual direction | [Frontend art direction](../../skills/frontend-art-direction/SKILL.md) and the approved assets, layout and interaction goals |
+| Refine interface motion or transitions | [UI animation](../../skills/purposeful-ui-animation/SKILL.md) for interface behavior and motion preferences |
+| Diagnose slow interaction or asset loading | [Web performance](../../skills/web-performance-engineering/SKILL.md) for measurement and remedies |
+| Check branch divergence before integrating changes | [Branch integrity](../../skills/git-branch-integrity/SKILL.md) and, if relevant, [merge preview](../../skills/merge-preview-check/SKILL.md) |
 
-- `AGENTS.md`
-- `engines/production/software/skills/git-branch-integrity/SKILL.md`
-- `engines/verification/skills/proof-loop-verification/SKILL.md`
-- `protocols/skills/session-handoff/SKILL.md`
-- `engines/production/software/templates/BRANCH_STATE.md`
-- `protocols/templates/HANDOFF.md`
-- `protocols/templates/TASK_EVIDENCE.md`
-- `engines/production/software/docs/PRODUCT_REPO_RULES.md`
+## Review and continue
 
-### Copy for longer or riskier projects
+Tie each [review claim](../../../../verification/skills/proof-loop-verification/SKILL.md) to the actual revision and the changed behavior. A rendered scene, camera position or interaction needs evidence from the relevant runtime. Record the device, viewport and state where they affect the observation. If the renderer is unavailable, describe the limits of source inspection.
 
-- `protocols/skills/project-chronicle/SKILL.md`
-- `engines/production/software/skills/merge-preview-check/SKILL.md`
-- `protocols/templates/PROJECT_CHRONICLE.md`
-- `engines/production/software/templates/MERGE_PREVIEW.md`
-- `engines/production/software/tools/check_branch_integrity.py`
-
-## Why this bundle fits Three.js sites
-
-Three.js or animation-heavy sites often have:
-
-- many iterative visual changes
-- easy accidental regressions
-- bigger diffs than expected
-- moving assumptions about assets, performance, and interaction
-
-This bundle helps keep:
-
-- change scope visible
-- handoff state durable
-- branch drift visible
-- completion tied to evidence instead of visual optimism
-
-## Practical note
-
-Do not copy the entire playbook blindly.
-Start with the minimum set, then add chronicle and merge-preview support if the project becomes long-running or multi-session.
+When switching agents, keep the current branch, unresolved observations and next action in the existing [handoff](../../../../../protocols/skills/session-handoff/SKILL.md). Use a [project chronicle](../../../../../protocols/skills/project-chronicle/SKILL.md) only when it adds lasting context.

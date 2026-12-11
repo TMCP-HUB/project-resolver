@@ -1,8 +1,7 @@
-"""Provider-neutral durable readback enforcement for #56-C.
+"""Enforce independent readback of assignment-required outputs.
 
-This layer composes the merged A1 declaration/reference contract with the merged
-56-B readback port. It proves durable availability/identity only; claim truth
-continues to belong to the existing Verifier/Control path.
+Resolve the declared artifact references through the durable port to establish
+availability and identity. The Verifier and Control evaluate the claims.
 """
 from __future__ import annotations
 
@@ -68,7 +67,7 @@ def evaluate_required_durable_readback(
     result: Mapping[str, object],
     durable_port: DurableArtifactPort | None,
 ) -> DurableReadbackEvaluation:
-    """Resolve every required COMPLETE output through the merged 56-B port.
+    """Resolve every required COMPLETE output through the configured durable port.
 
     PARTIAL/BLOCKED/FAILED results are not required to fabricate references or
     readback proof. A COMPLETE result with no required durable outputs preserves

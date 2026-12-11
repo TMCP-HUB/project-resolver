@@ -10,7 +10,7 @@ A good handoff must let another agent continue without relying on hidden chat me
 
 ## Durable artifacts and manual presentation
 
-Apply the universal channel-based presentation rule in `AGENTS.md`.
+Apply the [channel-based presentation rule](../../../AGENTS.md#chat-output-and-manual-handoff-presentation).
 
 Durable machine artifacts retain their existing schemas and semantics. Persist required project artifacts in the authorized repository, Google Drive, or other declared system of record; retain exact assignment, candidate, result, and evidence references as applicable. Required durable readback and authority/independence gates still apply. Chat presentation is not authoritative state or proof of publication, dispatch, receipt, verification, or completion.
 
@@ -18,13 +18,23 @@ For a manual chat-to-chat handoff, assignment, or agent prompt, normally output 
 
 Exception: for every Owner-facing / LSO Director handoff of an approved workflow to a separate Workflow Director, output exactly two independently copyable text units, in this order: (1) the complete substantive workflow assignment with needed role, mode, objective, authority, scope and result destination; (2) the following fixed short launch instruction. The Owner pastes both into the same outgoing message; the host may convert the long paste to an automatically named attachment. Do not assume a filename or create a new gate.
 
+Choose one launch instruction in the language of the handoff. Send only that version as the second unit.
+
+**English**
+
+```text
+You are the Workflow Director. Read the assignment attached to this message, including any file automatically created from pasted text, and begin executing it immediately with Project Resolver.
+```
+
+**Russian**
+
 ```text
 Ты Workflow Director. Прочитай приложенное к этому сообщению задание, включая автоматически созданный файл со вставленным текстом, и сразу приступай к исполнению по Project Resolver.
 ```
 
 For an ordinary chat response, give a concise human-readable summary and relevant artifact references directly in chat. Never substitute a generated `.md` file or Markdown document attachment for the response.
 
-`protocols/templates/HANDOFF.md` remains a repository template for durable handoff documents. Its Markdown file format does not dictate manual copy-paste presentation; carry the required content and references into the applicable manual output without changing the underlying artifact contracts.
+Use the [handoff template](../../templates/HANDOFF.md) for durable handoff documents. Its Markdown file format does not dictate manual copy-paste presentation; carry the required content and references into the applicable manual output without changing the underlying artifact contracts.
 
 ## Reference-only workstream continuation
 

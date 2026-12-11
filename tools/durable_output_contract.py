@@ -1,8 +1,7 @@
-"""A1 structural contract for assignment-required durable output references.
+"""Validate references for assignment-required durable outputs.
 
-This module proves declaration/reference coverage only. It does not resolve, read,
-or otherwise establish durability of any referenced artifact. 56-C adds only the
-opaque system-of-record target required by later readback enforcement.
+Check coverage and the declared system of record. Independent readback in
+durable_readback_enforcement.py establishes whether each artifact is available.
 """
 from __future__ import annotations
 

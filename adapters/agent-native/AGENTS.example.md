@@ -4,14 +4,14 @@
 ## Resolver project entry (v1)
 
 - **Project:** `OWNER/REPOSITORY` (replace with the exact repository identity).
-- **Resolver:** `RESOLVER_SOURCE_REFERENCE` (locator only; select an actually available, verified ref).
+- **Resolver:** [Project Resolver](https://github.com/TMCP-HUB/project-resolver) at the verified revision selected for this project. Follow its `AGENTS.md`, `SYSTEM_MANIFEST.yaml` and `ROUTER.md` when this workflow applies.
 - **Product authority:** `PATH_TO_ACCEPTED_PRODUCT_OR_CANON_SOURCE` or explicitly "Owner decisions + current repo" when no separate Canon exists.
 - **Work authority:** the actual authorized Owner assignment / existing Issue or PR, bound to a current exact GitHub ref/HEAD. Not this file.
 - **Repository boundary:** one sentence describing what this repository owns and deliberately does not own.
 - **Conditional references:** a few exact local documentation paths annotated by the task that needs them. No blanket "read everything" list.
 - **Continuation:** reuse already-present unchanged instructions in a live same-role instance; reconstruct bounded context in a fresh instance through existing Assignment/Handoff.
 
-For a selected native Codex/GitHub Software route, keep the approved repository-bound Executor and visible controls. Retired Linear `@codex`, PR-comment coding, detached legacy Codex and hidden browsers are not automatic fallbacks. Read current Resolver entry rules, not historical provider instructions.
+For a selected native GitHub Software route, keep the approved repository-bound Executor and visible controls. Do not substitute Linear `@codex`, PR-comment coding, a disconnected environment or a hidden browser.
 
 ## Stable local invariants
 
@@ -32,7 +32,7 @@ approved restrictions. They may be stricter than general Software habits;
 never weaken an Owner/Canon or security boundary to simplify this profile.
 
 ## Conditional local workspace
-If this task uses a user's computer, follow `kernel/skills/local-workspace-operation/SKILL.md`: resolve the selected device's user profile and instructions before substantive shell actions or project writes, carry them to the actual actor, and set its approved working directory and shell; obey any stricter no-shell-before-read rule. Do not embed personal machine paths in the repository. Remote-only work does not require this setup.
+If this task uses a user's computer, follow `kernel/skills/local-workspace-operation/SKILL.md` in the selected Resolver revision. Resolve the device profile and instructions before substantive shell actions or project writes. Carry these rules to the actual actor and use the selected working directory and shell. Honor stricter no-shell-before-read rules. Keep personal machine paths out of the repository. Remote-only work requires no local setup.
 
 ## Entry and continuation
 

@@ -555,7 +555,7 @@ def validate_method_freeze(obj:dict[str,Any])->list[str]:
     return sorted(set(errors))
 
 def lint_active_repository(root:Path=ROOT)->list[str]:
-    errors=[]; active=[root/"AGENTS.md",root/"ROUTER.md",root/"SYSTEM_MANIFEST.yaml",root/"README.md",root/"ARCHITECTURE_MIGRATION_MAP.md",root/"contracts",root/"kernel",root/"protocols",root/"roles",root/"schemas",root/"engines/research"]; files=[]
+    errors=[]; active=[root/"AGENTS.md",root/"ROUTER.md",root/"SYSTEM_MANIFEST.yaml",root/"README.md",root/"contracts",root/"kernel",root/"protocols",root/"roles",root/"schemas",root/"engines/research"]; files=[]
     for item in active:
         if item.is_file(): files.append(item)
         elif item.is_dir(): files.extend(p for p in item.rglob("*") if p.is_file() and p.suffix.lower() in {".md",".yaml",".yml",".json"})

@@ -79,11 +79,10 @@ as real mandatory actions, evidence requirements, invariants, authority gates,
 or acceptance requirements. Those remain inside the existing compilation and
 admissibility closure.
 
-The current resolver spawn result exposes the exact `compiled_assignment`
-alongside the executable `assignment`, so #55-A does not duplicate hints into
-the final `ASSIGNMENT` artifact. The Executor can receive the preserved hints
-from the compiled artifact without expanding the final assignment schema or
-creating a second obligation system.
+The [spawn result](../tools/resolver_spawn.py) exposes the exact
+`compiled_assignment` alongside the executable `assignment`. The Executor
+reads hints from the compiled artifact. They stay out of the final
+`ASSIGNMENT` to avoid duplicating or promoting suggestions into obligations.
 
 ## Binding chain
 

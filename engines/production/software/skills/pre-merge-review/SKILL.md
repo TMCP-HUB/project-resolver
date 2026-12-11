@@ -49,7 +49,7 @@ Collect:
 - When a specific requirement demands another assessor, a real separate Verifier provides its outcome-bound `VERIFICATION_RESULT` for the assigned claims. Director holds the merge/promotion decision after evidence is reconciled; Executor and Verifier do not merge.
 - Role labels or a change of persona inside the same physical chat do not establish independence. Confirm current PR/HEAD and authority before promotion.
 
-## Target-alignment review gate — Issue #10
+## Target-alignment review gate
 
 Before reviewing a PR, classify **actual change impact**, not PR size or the author's label:
 
@@ -64,7 +64,7 @@ For V2–V4, do **not** accept the PR description, self-authored tests or alread
 
 For V2–V4, bind `transition_authority.review_gate` to the governing outcome (V2+), architecture and progress (V3+), and migration/transition (V4) claims. Each appears in Director acceptance requirements and has a confirmed Director or specifically assigned Verifier verdict with current evidence for the exact candidate. For replacement/destructive cutover the responsible reviewer reads the existing Owner source and records why its scope authorizes the actual action. `delivery_scope=STAGED` proves a specific approved foundation/phase dependency, **not** final business-process completion. A false-green CI result cannot override a missing or failed claim.
 
-Do not create a new verifier or control engine. Software review supplies domain-specific evaluation; Verification supplies bounded claim evidence; Control Director owns promotion and the governed target-alignment classification. Deterministic transition code can reject missing required claims, but does not infer Canon truth from prose.
+Do not create a new verifier or control engine. Software review evaluates the change. [Verification](../../../../verification/skills/proof-loop-verification/SKILL.md) checks the assigned claims. The [Control Director](../../../../../roles/control-director/ROLE.md) owns classification and promotion. Deterministic transition code can reject missing required claims, but does not infer Canon truth from prose.
 
 ## Risk checklist
 

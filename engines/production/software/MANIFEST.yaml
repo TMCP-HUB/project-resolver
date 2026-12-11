@@ -42,8 +42,6 @@ allowed_dependencies:
   - roles/
   - schemas/
   - engines/verification/
-forbidden_dependencies:
-  - archive/legacy-codex_as_runtime_authority
 roles:
   - roles/executor/ROLE.md
   - roles/control-director/ROLE.md

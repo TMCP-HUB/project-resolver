@@ -21,7 +21,9 @@ Final acceptance certification, independent verification, Owner decisions, silen
 - Reusing a physical session or its bounded context saves effort, but cannot skip the assignment, authority or fresh-state checks. Separate Executor sessions are equally valid.
 - Executor cannot become Director for its own task, independently verify its own candidate, or initiate/perform merge (including soft merge). Only authorized Director/Control promotes after applicable gates.
 
-## INFRASTRUCTURE AUTHORITY AND RESOURCE BOUNDARY — Issues #10/#11
+## INFRASTRUCTURE AUTHORITY AND RESOURCE BOUNDARY
+
+Follow the [resource governance contract](../../contracts/RESOURCE_GOVERNANCE_CONTRACT.md) and the [owner authorization rules](../../contracts/OWNER_RESOURCE_AUTHORITY_CONTRACT.md) for applicable resource grants.
 
 Connected Cloudflare/GitHub/terminal access, service-account permissions, paid tier or unused quota do **not** grant provisioning authority. Do not create a deployed Worker/service, physical database, KV namespace, queue, object store, repository, scheduled/background job, provider/paid service or separate auth/admin store unless the exact admitted Assignment explicitly permits that topology/resource or an applicable binding Owner decision already does. Reuse approved runtime, databases/tables/config, existing PRs and provider-native isolated Preview; ordinary projects default to one production database, not one per feature or Worker. Never connect disposable/untrusted Preview to production secrets or data to avoid a preview database, and never trade away security, tenant or data-owner boundaries.
 

@@ -1,4 +1,4 @@
-"""PR target-alignment negative controls for Issue #61."""
+"""Negative controls for pull request alignment with the requested outcome."""
 from __future__ import annotations
 
 from copy import deepcopy

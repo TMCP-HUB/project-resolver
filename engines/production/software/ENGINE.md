@@ -19,6 +19,4 @@ Own software-production transformations without absorbing project-wide authority
 - final independent acceptance of its own execution result.
 
 ## Runtime use
-Enter through `MANIFEST.yaml`, select one declared workflow, then load only that workflow's role and bounded skills. Optional Solution Patterns under `patterns/` are loaded only after assumptions and rejection conditions match.
-
-The migrated Codex knowledge is preserved here as an engine, not promoted into root system law.
+Use the [Software manifest](MANIFEST.yaml) to select a workflow. Load only that workflow's roles and the relevant [software skills](SKILLS_INDEX.md). Choose an optional [solution pattern](patterns/) only when its assumptions fit and no rejection condition applies.

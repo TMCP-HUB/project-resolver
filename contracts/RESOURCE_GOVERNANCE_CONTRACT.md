@@ -29,15 +29,12 @@ AND RESOURCE_AVAILABLE
 
 Neither substitutes for the other.
 
-Existing authority remains in:
+## Related contracts and roles
 
-- `contracts/ASSIGNMENT_COMPILATION_CONTRACT.md`
-- `contracts/EXECUTABILITY_CONTRACT.md`
-- `roles/control-director/ROLE.md`
-- `roles/executor/ROLE.md`
-- `roles/control-verifier/ROLE.md`
-
-Cross-ownership is tracked by #56, #57, #59, #61, #62, and parent #68.
+- [Assignment compilation](ASSIGNMENT_COMPILATION_CONTRACT.md) determines which actions the assignment authorizes.
+- [Destination executability](EXECUTABILITY_CONTRACT.md) checks the capabilities needed for the selected route.
+- [Owner resource authority](OWNER_RESOURCE_AUTHORITY_CONTRACT.md) defines how an Owner decision can authorize a bounded grant.
+- The [Control Director](../roles/control-director/ROLE.md), [Executor](../roles/executor/ROLE.md), and [Verifier](../roles/control-verifier/ROLE.md) retain their separate responsibilities.
 
 ## Canonical lifecycle
 
@@ -195,7 +192,7 @@ CHILD_FINALIZATION_RESERVE <= PARENT_FINALIZATION_RESERVE
 
 Comparing only `ordinary_limit + finalization_reserve` is invalid because it can silently repurpose protected finalization capacity for ordinary work.
 
-Cross-artifact narrowing is a contract law. RG-01 does not implement the runtime validator.
+The narrowing rule applies across artifacts. The [resource admission validator](../tools/resource_admission.py) enforces runtime checks.
 
 `CAPABILITY_AVAILABLE != RESOURCE_AUTHORIZED`.
 
@@ -387,19 +384,19 @@ CONTRACT_GAP_FOUND
 
 The downstream workstream must identify the exact insufficient semantic requirement and show why the defect is contract-level rather than implementation-specific.
 
-`CONTRACT_GAP_FOUND` does not authorize downstream mutation of RG-01.
+`CONTRACT_GAP_FOUND` does not authorize downstream changes to this contract.
 
 ## Cross-ownership boundaries
 
-- #56 owns durable materialization/readback. RG-01 only requires Resource Governance artifacts to remain compatible with that law.
-- #57 owns provider-neutral execution surfaces and brokers. Resource Governance consumes route identity; it does not own provider adapters.
-- #59 owns HC1-HC4/autonomy. An autonomy envelope may source a bounded grant; higher autonomy is not unlimited resource authority.
-- #61 owns proportional assurance, evidence ceilings, and control-loop hardening. Resource Governance consumes those semantics rather than duplicating them.
-- #62 owns deferred Software capabilities. Test-design and CI-pipeline design remain downstream workstreams.
+- Resource records must satisfy the [durable artifact contract](DURABLE_ARTIFACT_PORT_CONTRACT.md) when declared as required durable outputs.
+- The [execution route](EXECUTABILITY_CONTRACT.md) supplies route identity. Provider adapters and brokers remain separate.
+- The contract permits an autonomy envelope as a source for a bounded grant. The current [admission code](../tools/resource_admission.py) cannot validate that authority source and returns `AUTHORITY_SOURCE_UNRESOLVED`. Greater autonomy does not increase the resource limit.
+- The [Verification Engine](../engines/verification/MANIFEST.yaml) governs claim-specific proof and evidence limits. Resource records cannot raise those limits.
+- Test design and CI pipeline design belong to [Software](../engines/production/software/MANIFEST.yaml).
 
 ## Non-goals
 
-RG-01 defines no:
+The following implementation choices remain outside this interface.
 
 - estimator algorithm;
 - ledger backend;
