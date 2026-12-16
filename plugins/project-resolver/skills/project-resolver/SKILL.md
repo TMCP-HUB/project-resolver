@@ -1,6 +1,6 @@
 ---
 name: project-resolver
-description: Use Project Resolver to plan, coordinate, execute, verify, or resume project work with existing decisions, tools, roles, and skills. Use for software delivery and GitHub PRs, or to select relevant methods for marketing, SEO, social media, 3D modeling, animation, and video production. Also use when working with a user's local computer, filesystem, terminal, or desktop, including Desktop Commander.
+description: Use Project Resolver to plan, coordinate, execute, verify, or resume project work with existing decisions, tools, roles, and skills. Use for bounded autonomous execution, agent handoffs, optional TMCP Hub organization access, software delivery and GitHub PRs, or to select relevant methods for marketing, SEO, social media, 3D modeling, animation, and video production. Also use when working with a user's local computer, filesystem, terminal, or desktop, including Desktop Commander.
 ---
 
 # Project Resolver — portable entry
@@ -34,6 +34,13 @@ Project Resolver augments the model's native reasoning. It does not replace judg
 - Determine the actual host, role and required capabilities from real context. Liaison can discuss and frame an Owner outcome; an admitted Director coordinates and may review a separate Executor's exact result; an independently selected Verifier checks its assigned claims. Never use role labels to bypass authority or infer that an installed plugin provides all these external actions.
 
 For applicable product planning, use capabilities before interfaces: MCP may precede UI; agent-enabled products implement A2A where applicable, and discoverable public information supports AI search and semantic HTML. Apply these to the actual product scope, not unrelated bounded repairs, and do not invent deployment evidence or a network requirement for local-only work.
+
+## Autonomous steps and handoffs
+
+- For authorized multi-step work, use `autonomous-project` to advance the next permitted step, check its result and retain the current owner and evidence. Apply the existing Director and Executor boundaries.
+- When saving a checkpoint, transferring work or resuming, use `project-handoff` with the existing Issue, PR or approved tracker. Reconcile pending work against the live revision first.
+- Use the installed skill by name or read only its `plugins/project-resolver/skills/<name>/SKILL.md` at the selected Resolver revision. A single-skill CLI installation may lack siblings. If neither source is available, follow the applicable procedure below and accurately limit the claim.
+- Only for a project using TMCP Hub, confirm the current identity and organization via `describe_platform`, `get_my_access`, `organizations_list` and `organization_get`. Verify the specific grant and connection before a provider action. Missing access pauses that action. Project records and repository writes require separate authorization.
 
 ## Optional external methods
 

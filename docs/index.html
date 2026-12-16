@@ -41,7 +41,7 @@
         <div class="intro">
           <p class="eyebrow">Open-source agent workflow</p>
           <h1>Switch agents.<br><span>Keep context.</span></h1>
-          <p class="lede">Project Resolver helps your next AI agent pick up a GitHub project with your decisions, the latest changes and a clear next step.</p>
+          <p class="lede">Project Resolver helps AI agents carry out approved steps, check what changed and pick up your GitHub project where the last session ended.</p>
           <div class="actions">
             <a class="button" href="#install">Get started</a>
             <a class="guide" href="https://github.com/TMCP-HUB/project-resolver/blob/main/docs/REFERENCE.md"><svg aria-hidden="true" class="icon"><use href="#book"/></svg>Read the guide</a>
@@ -98,6 +98,18 @@
         <div><h3>Decisions</h3><p>Share the goal, constraints and approved decisions. The agent checks the existing issue or pull request before proposing changes.</p></div>
         <div><h3>Evidence</h3><p>Ask for the exact commit, what changed and which checks passed. You decide whether the result meets your requirements.</p></div>
         <div><h3>Handoff</h3><p>Give the next session the project links, open questions and next action. The new agent compares the current revision with the last confirmed one.</p></div>
+      </div>
+    </section>
+    <section class="wrap workflow" id="agents" aria-labelledby="agents-title">
+      <div>
+        <p class="eyebrow">Agent workflows</p>
+        <h2 id="agents-title">Continue work across sessions.</h2>
+        <a class="guide" href="https://github.com/TMCP-HUB/project-resolver/blob/main/docs/REFERENCE.md#autonomous-project-work">Explore the agent skills</a>
+      </div>
+      <div class="steps">
+        <div><h3>Run</h3><p>Give <a href="https://github.com/TMCP-HUB/project-resolver/blob/main/plugins/project-resolver/skills/autonomous-project/SKILL.md">autonomous-project</a> a goal and clear limits. The agent works through approved steps within the active session and checks each result.</p></div>
+        <div><h3>Resume</h3><p>Use <a href="https://github.com/TMCP-HUB/project-resolver/blob/main/plugins/project-resolver/skills/project-handoff/SKILL.md">project-handoff</a> to save progress in an existing issue or project record. The next agent checks for new commits and work already in progress.</p></div>
+        <div><h3>TMCP Hub</h3><p>Using <a href="https://tmcphub.com/">TMCP Hub</a> with your team? Resolver can check the intended organization and available tools before acting. <a href="https://github.com/TMCP-HUB/project-resolver/blob/main/docs/REFERENCE.md#organization-projects-with-tmcp-hub">Connect your organization</a> or keep using Resolver on its own.</p></div>
       </div>
     </section>
   </main>

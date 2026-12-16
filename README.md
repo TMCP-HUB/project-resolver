@@ -2,7 +2,7 @@
 
 **Change agents without losing the decisions behind your project.**
 
-Project Resolver is an open-source workflow for AI-assisted projects. Give your agent the goal and the work already in progress. Resolver guides it to check what changed, preserve your decisions and leave the next agent a precise starting point.
+Project Resolver is an open-source workflow for AI-assisted projects. Give your agent the goal and the work already in progress. Resolver guides it to check what changed, carry out approved steps and leave the next agent a precise starting point in the existing project record.
 
 [![Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue)](LICENSE.md)
 [![GitHub release](https://img.shields.io/github/v/release/TMCP-HUB/project-resolver)](https://github.com/TMCP-HUB/project-resolver/releases)
@@ -29,7 +29,13 @@ npx skills add TMCP-HUB/project-resolver --skill project-resolver
 
 This installs **one skill**, `project-resolver`. The agent reads additional methods as the task requires. Client support for independent workers, GitHub writes and remote execution varies. See [requirements and permissions](docs/REFERENCE.md#requirements-and-cost).
 
-**ChatGPT with Plugin Creator** can use the plugin ZIP from [Releases](https://github.com/TMCP-HUB/project-resolver/releases). The [package](plugins/project-resolver/) includes both `setup` and `project-resolver`. Follow the [import guide](docs/REFERENCE.md#plugin-package) or [use the source directly](docs/REFERENCE.md#full-source).
+**ChatGPT with Plugin Creator** can use the plugin ZIP from [Releases](https://github.com/TMCP-HUB/project-resolver/releases). The [package](plugins/project-resolver/) includes `setup`, `project-resolver`, `autonomous-project` and `project-handoff`. Follow the [import guide](docs/REFERENCE.md#plugin-package) or [use the source directly](docs/REFERENCE.md#full-source).
+
+## Continuous work across agents
+
+Use [autonomous-project](plugins/project-resolver/skills/autonomous-project/SKILL.md) for an approved sequence of actions. Use [project-handoff](plugins/project-resolver/skills/project-handoff/SKILL.md) to preserve the last confirmed revision, evidence, pending work and next owner. A receiving agent checks what changed before continuing.
+
+Already using [TMCP Hub](https://tmcphub.com/)? Resolver can check the selected organization and its connected tools before an action. GitHub or your approved tracker holds the task record under its own permissions. [Set up optional organization access](docs/REFERENCE.md#organization-projects-with-tmcp-hub). Resolver also works without a Hub account.
 
 ## Find the right skill
 

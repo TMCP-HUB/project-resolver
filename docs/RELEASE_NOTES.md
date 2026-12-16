@@ -1,7 +1,7 @@
-# Project Resolver v0.2.2
+# Project Resolver v0.3.0
 
-The [product page](https://tmcp-hub.github.io/project-resolver/) explains how to start with your own project from a browser, phone or coding client.
+The [plugin ZIP](https://github.com/TMCP-HUB/project-resolver/releases/download/v0.3.0/project-resolver-plugin-v0.3.0.zip) now ships with four skills. The existing `setup` and `project-resolver` entries route approved multi-step work to `autonomous-project`. Use `project-handoff` to save a checkpoint in an existing project record or pick up work after a change of agent.
 
-The plugin now includes the Project Resolver logo and a smaller icon for the chat composer. The new starter prompt asks the agent to find the last confirmed decision and suggest the next step before editing your project.
+Teams using [TMCP Hub](https://tmcphub.com/) can check organization access before using connected tools. The integration is optional. Your client supplies permissions and execution. Task records remain in the project tracker you choose.
 
-If you have access to Plugin Creator, import `project-resolver-plugin-v0.2.2.zip` or use it to update your existing plugin. It includes the same `setup` and `project-resolver` skills as v0.2.1. The [latest plugin ZIP](https://github.com/TMCP-HUB/project-resolver/releases/latest/download/project-resolver-plugin.zip) tracks the current release.
+[Installation and workflow guide](https://github.com/TMCP-HUB/project-resolver/blob/v0.3.0/docs/REFERENCE.md#autonomous-project-work) · [Product page](https://tmcp-hub.github.io/project-resolver/)
