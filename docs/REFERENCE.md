@@ -12,7 +12,7 @@ Choose **one** entry point. You can use your own project immediately. The portab
 | --- | --- | --- |
 | Phone or browser | [Use the public source](#phone-or-web) | Instructions available to a chat that can read the linked files |
 | Claude Code, Cursor, Codex or another client with [Agent Skills](https://agentskills.io/specification) support | [Install the portable skill](#install-the-portable-skill) | One named skill in your chosen client |
-| ChatGPT with access to Plugin Creator | [Import the plugin package](#plugin-package) | The main skill and a setup skill |
+| ChatGPT with access to Plugin Creator | [Import the plugin package](#plugin-package) | Setup, the main skill, autonomous work and handoff skills |
 | An agent with file access, or a team maintaining its own integration | [Read the full source](#full-source) | All workflows, role definitions, schemas and Python tools |
 
 ### Phone or web
@@ -38,9 +38,9 @@ A client that reads the skill may have limited support for delegated work. Check
 
 ### Plugin package
 
-Download the [latest plugin ZIP](https://github.com/TMCP-HUB/project-resolver/releases/latest/download/project-resolver-plugin.zip) or select the versioned ZIP from a specific [GitHub release](https://github.com/TMCP-HUB/project-resolver/releases). In Plugin Creator, import that archive as your own plugin if your account permits it. Use `setup` to identify the target and available tools, then `project-resolver` for the work.
+Download the [latest plugin ZIP](https://github.com/TMCP-HUB/project-resolver/releases/latest/download/project-resolver-plugin.zip) or select the versioned ZIP from a specific [GitHub release](https://github.com/TMCP-HUB/project-resolver/releases). In Plugin Creator, import that archive as your own plugin if your account permits it. Use `setup` to identify the target and available tools, then `project-resolver` for the work. The ZIP also includes [autonomous work and handoff](#autonomous-project-work).
 
-The GitHub source archive contains the entire repository. For a manual plugin build, package only the contents of [plugins/project-resolver](../plugins/project-resolver/), keeping `plugin.json`, `.codex-plugin/plugin.json`, `assets/` and both `skills/*/SKILL.md` paths at the package root. The [release workflow](../.github/workflows/publish-release.yml) shows the exact layout.
+The GitHub source archive contains the entire repository. For a manual plugin build, package only the contents of [plugins/project-resolver](../plugins/project-resolver/), keeping `plugin.json`, `.codex-plugin/plugin.json`, `assets/` and the full `skills/` directory at the package root. The [release workflow](../.github/workflows/publish-release.yml) shows the exact layout.
 
 ### Full source
 
@@ -88,6 +88,28 @@ Prefer direct GitHub access for repository work. For genuinely local files, appl
 5. The Director can initiate an authorized merge once the relevant conditions hold. It reads back the resulting branch and continues any remaining approved work.
 
 **Keep implementation, verification and product acceptance separate.** A published change can be complete while verification is pending. CI establishes the results of the checks it ran. Product acceptance comes after the agreed work and uses the owner's criteria and chosen level of oversight. Record what was implemented, what was verified and who made any acceptance decision.
+
+## Autonomous project work
+
+Choose [autonomous-project](../plugins/project-resolver/skills/autonomous-project/SKILL.md) when you have approved a sequence of actions. Specify the goal, target, allowed changes and where the agent should stop. The agent can continue through the permitted steps while the client is running. Independent workers, background scheduling and repository access depend on the host.
+
+Choose [project-handoff](../plugins/project-resolver/skills/project-handoff/SKILL.md) when changing agents or sessions. Give the receiving agent the current project record. It checks for work already in progress and reconciles the latest revision before proceeding. If the client cannot save a checkpoint, it can prepare a transfer note and mark it unsaved.
+
+Both skills ship in the plugin ZIP. The single-skill CLI command installs only the main entry. To install either additional skill directly, run its command in your project and select the intended client.
+
+```bash
+npx skills add TMCP-HUB/project-resolver --skill autonomous-project
+npx skills add TMCP-HUB/project-resolver --skill project-handoff
+```
+
+### Organization projects with TMCP Hub
+
+[TMCP Hub](https://tmcphub.com/) is optional. For work that needs your organization's connected tools, use your client's remote MCP settings to connect `https://mcp.tmcphub.com/` and authorize your own account. Keep GitHub or your chosen project tracker connected separately.
+
+1. Provide the project reference and intended organization. Ask Resolver to check access before taking any action.
+2. The agent uses `describe_platform` and `get_my_access` to identify its account and available tools. It locates the organization with `organizations_list` and confirms its ID using `organization_get`.
+3. For a provider action, the agent checks the relevant organization grant, caller's connection and actual operation. If it cannot confirm scope or needs reconnection, it pauses that action. It leaves roles, grants and connections unchanged.
+4. The agent records progress in your existing Issue, PR or approved project record under the tracker's permissions. The receiving agent checks its own access. Never paste credentials or private organization data into a shared issue.
 
 ## Resume work
 
