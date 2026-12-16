@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#07101e">
+  <title>Project Resolver · Keep context across AI agents</title>
+  <meta name="description" content="Carry project decisions, GitHub changes and unfinished work across AI sessions. Get the free Project Resolver workflow for ChatGPT, Codex, Claude Code and Cursor.">
+  <link rel="canonical" href="https://tmcp-hub.github.io/project-resolver/">
+  <link rel="icon" href="./resolver.svg" type="image/svg+xml">
+  <meta property="og:title" content="Project Resolver · Keep context across AI agents">
+  <meta property="og:description" content="Give the next agent a clear starting point in your own GitHub project.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://tmcp-hub.github.io/project-resolver/">
+  <meta property="og:image" content="https://raw.githubusercontent.com/TMCP-HUB/project-resolver/main/assets/social-preview.png">
+  <link rel="stylesheet" href="./site.css">
+  <script defer src="./site.js"></script>
+</head>
+<body>
+  <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+    <symbol id="github" viewBox="0 0 24 24">
+      <path fill="currentColor" stroke="none" d="M12 .7a11.6 11.6 0 0 0-3.67 22.6c.58.1.79-.25.79-.55v-2.17c-3.22.7-3.9-1.37-3.9-1.37-.53-1.34-1.29-1.7-1.29-1.7-1.06-.72.08-.71.08-.71 1.17.08 1.78 1.2 1.78 1.2 1.04 1.77 2.72 1.26 3.38.96.1-.75.4-1.26.74-1.55-2.57-.29-5.28-1.29-5.28-5.73 0-1.26.45-2.29 1.19-3.1-.12-.29-.51-1.47.11-3.06 0 0 .97-.31 3.19 1.19a11.1 11.1 0 0 1 5.8 0c2.22-1.5 3.19-1.19 3.19-1.19.62 1.59.23 2.77.11 3.06.74.81 1.19 1.84 1.19 3.1 0 4.45-2.71 5.43-5.29 5.72.41.36.78 1.07.78 2.15v3.2c0 .31.21.66.8.55A11.6 11.6 0 0 0 12 .7Z"/>
+    </symbol>
+    <symbol id="book" viewBox="0 0 24 24"><path d="M12 6C9 4 5 4 2 5v14q5-2 10 0 5-2 10 0V5q-5-2-10 1v13"/></symbol>
+    <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M4 15H3V6q0-3 3-3h9v1"/></symbol>
+  </svg>
+  <a href="#main" class="skip">Skip to content</a>
+  <header>
+    <div class="wrap bar">
+      <a class="brand" href="./"><img width="38" height="38" src="./resolver.svg" alt="">Project Resolver</a>
+      <nav aria-label="Main">
+        <a href="#install">Get started</a>
+        <a href="#workflow">How it works</a>
+        <a class="repo" href="https://github.com/TMCP-HUB/project-resolver"><svg class="icon" aria-hidden="true"><use href="#github"/></svg>GitHub</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <div class="hero">
+      <div class="wrap">
+        <div class="intro">
+          <p class="eyebrow">Open-source agent workflow</p>
+          <h1>Switch agents.<br><span>Keep context.</span></h1>
+          <p class="lede">Project Resolver helps your next AI agent pick up a GitHub project with your decisions, the latest changes and a clear next step.</p>
+          <div class="actions">
+            <a class="button" href="#install">Get started</a>
+            <a class="guide" href="https://github.com/TMCP-HUB/project-resolver/blob/main/docs/REFERENCE.md"><svg aria-hidden="true" class="icon"><use href="#book"/></svg>Read the guide</a>
+          </div>
+        </div>
+        <img class="flow" src="./flow.svg" width="600" height="452" alt="Project decisions, commits and checks converge into a handoff for the next agent.">
+      </div>
+    </div>
+    <section class="wrap setup" id="install" aria-labelledby="setup-title">
+      <div>
+        <p class="eyebrow">Get started</p>
+        <h2 id="setup-title">Use your own project.</h2>
+        <p>Choose where you work. Resolver is free under <a href="https://github.com/TMCP-HUB/project-resolver/blob/main/LICENSE.md">Apache 2.0</a>. Your AI client supplies the model, tools and repository permissions.</p>
+      </div>
+      <div class="installer">
+        <div id="options" aria-label="Choose an installation method">
+          <a href="#chatgpt" id="t-chatgpt">ChatGPT</a>
+          <a href="#cli" id="t-cli">Coding agents</a>
+          <a href="#web" id="t-web">Phone or web</a>
+        </div>
+        <div class="choice" id="chatgpt">
+          <h3>Import the plugin</h3>
+          <p>Requires access to <strong>Plugin Creator</strong> in ChatGPT. Import the ZIP as your own plugin, then run <code>setup</code> to select your project and check available tools.</p>
+          <div class="actions">
+            <a class="button" href="https://github.com/TMCP-HUB/project-resolver/releases/latest/download/project-resolver-plugin.zip"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v13m-5-5 5 5 5-5M4 16v3q0 2 2 2h12q2 0 2-2v-3"/></svg>Download plugin ZIP</a>
+            <a href="https://github.com/TMCP-HUB/project-resolver/releases/latest">Release notes</a>
+          </div>
+        </div>
+        <div class="choice" id="cli">
+          <h3>Install the project skill</h3>
+          <p>Run this in your project folder with <strong>Node.js 22.20+</strong>. Select Codex, Claude Code, Cursor or another compatible client when prompted.</p>
+          <div class="snippet"><code id="command">npx skills add TMCP-HUB/project-resolver --skill project-resolver</code><button type="button" data-copy="command" hidden><svg class="icon" aria-hidden="true"><use href="#copy"/></svg><span>Copy</span></button></div>
+          <p class="status" role="status"></p>
+          <a href="https://github.com/TMCP-HUB/project-resolver/blob/main/docs/REFERENCE.md#install-the-portable-skill">Check your installation</a>
+        </div>
+        <div class="choice" id="web">
+          <h3>Start from a link</h3>
+          <p>Use a chat that can open GitHub files. Send the skill link with your own repository, issue or pull request and say which changes you authorize.</p>
+          <div class="actions">
+            <a id="source" class="button" href="https://github.com/TMCP-HUB/project-resolver/blob/main/plugins/project-resolver/skills/project-resolver/SKILL.md">Open skill on GitHub</a>
+            <button type="button" data-copy="source" hidden><svg class="icon" aria-hidden="true"><use href="#copy"/></svg><span>Copy link</span></button>
+          </div>
+          <p class="status" role="status"></p>
+        </div>
+      </div>
+    </section>
+    <section class="wrap workflow" id="workflow" aria-labelledby="workflow-title">
+      <div>
+        <p class="eyebrow">How it works</p>
+        <h2 id="workflow-title">What the next agent needs.</h2>
+        <a class="guide" href="https://github.com/TMCP-HUB/project-resolver/blob/main/docs/REFERENCE.md#resume-work">Read the handoff guide</a>
+      </div>
+      <div class="steps">
+        <div><h3>Decisions</h3><p>Share the goal, constraints and approved decisions. The agent checks the existing issue or pull request before proposing changes.</p></div>
+        <div><h3>Evidence</h3><p>Ask for the exact commit, what changed and which checks passed. You decide whether the result meets your requirements.</p></div>
+        <div><h3>Handoff</h3><p>Give the next session the project links, open questions and next action. The new agent compares the current revision with the last confirmed one.</p></div>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap">
+    <div>Developed by <a href="https://mixx.pages.dev/">SpillikinS</a> for <a href="https://tmcphub.com/">TMCP Hub</a></div>
+    <nav aria-label="Resources">
+      <a href="https://github.com/TMCP-HUB/project-resolver/blob/main/docs/REFERENCE.md#troubleshooting">Troubleshooting</a>
+      <a href="https://github.com/TMCP-HUB/project-resolver/issues">Support</a>
+      <a href="https://github.com/TMCP-HUB/project-resolver/blob/main/LICENSE.md">License</a>
+    </nav>
+  </footer>
+</body>
+</html>

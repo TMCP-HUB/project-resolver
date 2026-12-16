@@ -38,9 +38,9 @@ A client that reads the skill may have limited support for delegated work. Check
 
 ### Plugin package
 
-Download the `project-resolver-plugin-*.zip` asset from the desired [GitHub release](https://github.com/TMCP-HUB/project-resolver/releases). In Plugin Creator, import that archive as your own plugin if your account permits it. Use `setup` to identify the target and available tools, then `project-resolver` for the work.
+Download the [latest plugin ZIP](https://github.com/TMCP-HUB/project-resolver/releases/latest/download/project-resolver-plugin.zip) or select the versioned ZIP from a specific [GitHub release](https://github.com/TMCP-HUB/project-resolver/releases). In Plugin Creator, import that archive as your own plugin if your account permits it. Use `setup` to identify the target and available tools, then `project-resolver` for the work.
 
-The GitHub source archive contains the entire repository. For a manual plugin build, package only the contents of [plugins/project-resolver](../plugins/project-resolver/), keeping `plugin.json`, `.codex-plugin/plugin.json` and both `skills/*/SKILL.md` paths at the package root. The [release workflow](../.github/workflows/publish-release.yml) shows the exact layout.
+The GitHub source archive contains the entire repository. For a manual plugin build, package only the contents of [plugins/project-resolver](../plugins/project-resolver/), keeping `plugin.json`, `.codex-plugin/plugin.json`, `assets/` and both `skills/*/SKILL.md` paths at the package root. The [release workflow](../.github/workflows/publish-release.yml) shows the exact layout.
 
 ### Full source
 

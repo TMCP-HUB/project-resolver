@@ -23,8 +23,9 @@ jobs:
         run: |
           set -euo pipefail
           cd plugins/project-resolver
-          zip -q -r "$GITHUB_WORKSPACE/project-resolver-plugin-${GITHUB_REF_NAME}.zip" plugin.json .codex-plugin skills
+          zip -q -r "$GITHUB_WORKSPACE/project-resolver-plugin-${GITHUB_REF_NAME}.zip" plugin.json .codex-plugin skills assets
           unzip -t "$GITHUB_WORKSPACE/project-resolver-plugin-${GITHUB_REF_NAME}.zip" >/dev/null
+          cp "$GITHUB_WORKSPACE/project-resolver-plugin-${GITHUB_REF_NAME}.zip" "$GITHUB_WORKSPACE/project-resolver-plugin.zip"
 
       - name: Create tagged GitHub release and attach plugin archive
         shell: bash
@@ -34,6 +35,7 @@ jobs:
           set -euo pipefail
           gh release create "$GITHUB_REF_NAME" \
             "project-resolver-plugin-${GITHUB_REF_NAME}.zip" \
+            "project-resolver-plugin.zip" \
             --verify-tag \
             --title "Project Resolver ${GITHUB_REF_NAME}" \
             --notes-file docs/RELEASE_NOTES.md

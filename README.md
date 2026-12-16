@@ -8,7 +8,7 @@ Project Resolver is an open-source workflow for AI-assisted projects. Give your 
 [![GitHub release](https://img.shields.io/github/v/release/TMCP-HUB/project-resolver)](https://github.com/TMCP-HUB/project-resolver/releases)
 [![Agent Skills](https://img.shields.io/badge/Agent%20Skills-compatible-2fd4b7)](plugins/project-resolver/skills/project-resolver/SKILL.md)
 
-[Start from your phone](docs/REFERENCE.md#phone-or-web) · [Install](#install-in-one-command) · [Find a skill](#find-the-right-skill) · [External skills](#external-skills) · [Full guide](docs/REFERENCE.md)
+[Product page](https://tmcp-hub.github.io/project-resolver/) · [Start from your phone](docs/REFERENCE.md#phone-or-web) · [Install](#install-in-one-command) · [Find a skill](#find-the-right-skill) · [External skills](#external-skills) · [Full guide](docs/REFERENCE.md)
 
 ## Start with your own project
 

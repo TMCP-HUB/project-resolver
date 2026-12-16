@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 452" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <defs>
+    <linearGradient id="route" gradientUnits="userSpaceOnUse" x1="10" x2="355">
+      <stop stop-color="#297bfa" stop-opacity=".18"/>
+      <stop offset=".34" stop-color="#3482ff"/>
+      <stop offset=".63" stop-color="#37bbff"/>
+      <stop offset="1" stop-color="#4bf1ed"/>
+    </linearGradient>
+    <linearGradient id="end" gradientUnits="userSpaceOnUse" x1="355" x2="504">
+      <stop stop-color="#38dbf8"/>
+      <stop offset="1" stop-color="#38e3a0"/>
+    </linearGradient>
+    <linearGradient id="tile" x2="1" y2="1">
+      <stop stop-color="#153765"/>
+      <stop offset="1" stop-color="#061426"/>
+    </linearGradient>
+    <radialGradient id="aura">
+      <stop stop-color="#146fff" stop-opacity=".38"/>
+      <stop offset=".55" stop-color="#0068ff" stop-opacity=".15"/>
+      <stop offset="1" stop-color="#0068ff" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="verified">
+      <stop stop-color="#06f8b2" stop-opacity=".34"/>
+      <stop offset="1" stop-color="#0acb9d" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="5"/>
+    </filter>
+    <g id="paths" stroke-width="2.6">
+      <path d="M10 85H140C232 85 195 226 303 226H355 M10 367H140C232 367 195 226 303 226" stroke="url(#route)"/>
+      <path d="M10 226H355" stroke="url(#route)"/>
+      <path d="M355 226H504" stroke="url(#end)"/>
+    </g>
+    <g id="node">
+      <circle r="25" stroke="#2362a8" stroke-width="1.4" fill="#0a2346"/>
+      <circle r="30" stroke="#197cff" stroke-opacity=".28"/>
+    </g>
+    <g id="join">
+      <circle r="11" fill="#0d8fff" opacity=".32" filter="url(#glow)"/>
+      <circle r="6" stroke="#32adff" fill="#082446" stroke-width="2"/>
+      <circle r="2" fill="white"/>
+    </g>
+  </defs>
+  <circle r="234" cx="348" cy="226" fill="url(#aura)"/>
+  <circle r="87" cx="513" cy="226" fill="url(#verified)"/>
+  <g stroke="#438be4">
+    <circle cx="341" cy="226" r="173" opacity=".14"/>
+    <circle cx="341" cy="226" r="149" stroke-dasharray="1 8" opacity=".6"/>
+    <circle cx="341" cy="226" r="105" opacity=".2"/>
+    <circle cx="341" cy="226" r="78" stroke-dasharray="3 7" opacity=".53"/>
+    <path stroke-width="2" d="M324 53h34M324 399h34M341 49v8M341 395v8" opacity=".56"/>
+    <path d="M16 134h119c45 0 60 117 150 117h84c49 0 77 39 152 39h44 M16 318h119c45 0 60-117 150-117h84c49 0 77-39 152-39h44" opacity=".36" stroke-dasharray="2 6"/>
+    <path d="M48 68h95c100 0 78 146 159 146h60c50 0 112-3 134-3M48 384h95c100 0 78-146 159-146h60c50 0 112 3 134 3" opacity=".37"/>
+    <path d="M48 102h91c75 0 35 136 163 136M48 350h91c75 0 35-136 163-136" opacity=".35"/>
+  </g>
+  <use href="#paths" filter="url(#glow)" opacity=".88"/>
+  <use href="#paths"/>
+  <g fill="#b3cff3" font-family="ui-monospace,Consolas,monospace" font-size="15" text-anchor="middle">
+    <text x="88" y="41">Decisions</text>
+    <text x="88" y="182">Commits</text>
+    <text x="88" y="323">Checks</text>
+    <text x="515" y="299" fill="#68efcb">Handoff</text>
+  </g>
+  <g stroke="#88c9ff" stroke-width="2">
+    <g transform="translate(88 85)">
+      <use href="#node"/>
+      <path d="M-9-10H4l5 5v15H-9zM4-10v5h5M-4 0h8M-4 5h5"/>
+    </g>
+    <g transform="translate(88 226)">
+      <use href="#node"/>
+      <path d="M-13 0h7M6 0h7"/>
+      <circle r="6"/>
+    </g>
+    <g transform="translate(88 367)">
+      <use href="#node"/>
+      <path d="m-11-6 3 3 5-6M1-5h10M-11 5l3 3 5-6M1 6h10"/>
+    </g>
+  </g>
+  <use href="#join" x="140" y="85"/>
+  <use href="#join" x="140" y="367"/>
+  <use href="#join" x="205" y="226"/>
+  <use href="#join" x="269" y="226"/>
+  <use href="#join" x="440" y="226"/>
+  <rect x="289" y="174" width="104" height="104" rx="26" stroke="#0fa3ff" stroke-width="3" filter="url(#glow)"/>
+  <rect x="289" y="174" width="104" height="104" rx="26" fill="url(#tile)" stroke="#45beff" stroke-width="1.6"/>
+  <g transform="translate(341 226)" stroke="#c1dfff" stroke-width="4">
+    <path d="M-27-21v9q0 12 12 12H-5q5 0 5 6v3M27-21v9q0 12-12 12H5Q0 0 0 6v3M0-21V9"/>
+    <circle cx="-27" cy="-22" r="9" stroke="#4a97ff" fill="#163777"/>
+    <circle cy="-22" r="9" stroke="#2cd7f9" fill="#163777"/>
+    <circle cx="27" cy="-22" r="9" stroke="#4a97ff" fill="#163777"/>
+    <circle cy="23" r="14" fill="#091932" stroke="#9cc9ff" stroke-width="3"/>
+    <path d="m-7 23 5 5 9-11" stroke="#40e9bb"/>
+  </g>
+  <g transform="translate(515 226)">
+    <circle r="51" stroke="#3bffc3" stroke-opacity=".22"/>
+    <circle r="42" stroke="#42f2bc" stroke-width="2" stroke-opacity=".36" filter="url(#glow)"/>
+    <circle r="36" stroke="#48edbd" stroke-width="2.6" fill="#083437"/>
+    <path d="m-15 0 10 10 20-22" stroke="#56ffd1" stroke-width="5"/>
+  </g>
+</svg>
