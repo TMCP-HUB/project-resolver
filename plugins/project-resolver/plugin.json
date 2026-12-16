@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "project-resolver",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "description": "AI agent workflow orchestration for project planning, GitHub-first development, independent verification and multi-PR software delivery.",
   "repository": "https://github.com/TMCP-HUB/project-resolver",
   "extensions": {
@@ -13,12 +13,17 @@
         "longDescription": "Coordinate real project delivery with reusable AI agent skills. Start from approved Owner goals, use existing GitHub repositories and tools, delegate bounded implementation to capable agents, review exact PR evidence, require independent verification when appropriate, and continue authorized multi-step work through completion. Works with the existing Project Resolver repository; not a hosted agent runner or automatic scheduler.",
         "developerName": "SpillikinS",
         "category": "Productivity",
-        "defaultPrompt": "Use Project Resolver to organize my approved project objective into a GitHub-first multi-step workflow. Reuse existing tools and Issues, delegate implementation, require independent verification where needed, and continue only authorized stages through completed results."
+        "defaultPrompt": "Review my project, identify the last confirmed decision, and suggest the next step before making changes.",
+        "websiteURL": "https://tmcp-hub.github.io/project-resolver/",
+        "supportURL": "https://github.com/TMCP-HUB/project-resolver/issues",
+        "logo": "./assets/logo.svg",
+        "composerIcon": "./assets/composer-icon.png"
       }
     }
   },
   "author": {
-    "name": "SpillikinS"
+    "name": "SpillikinS",
+    "url": "https://mixx.pages.dev/"
   },
   "homepage": "https://github.com/TMCP-HUB/project-resolver",
   "keywords": [

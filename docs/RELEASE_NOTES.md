@@ -1,7 +1,7 @@
-# Project Resolver v0.2.1
+# Project Resolver v0.2.2
 
-The [public guide](https://github.com/TMCP-HUB/project-resolver/blob/v0.2.1/docs/REFERENCE.md) explains how to start from a phone, browser or coding client, choose permissions and resume work in a new session. The instructions now point to public contracts and workflows without requiring access to private project records.
+The [product page](https://tmcp-hub.github.io/project-resolver/) explains how to start with your own project from a browser, phone or coding client.
 
-The portable skill links to [eight new optional references](https://github.com/TMCP-HUB/project-resolver/blob/v0.2.1/engines/production/software/docs/EXTERNAL_SKILL_METHODS.md) for Corey Haines Marketing Skills, Metricool, Blender Skills, HyperFrames, HTML Video, OpenMotion, FFmpeg Skill and Higgsfield. No third-party code is bundled or automatically installed. Review external instructions, licenses, permissions, data access and potential charges before use.
+The plugin now includes the Project Resolver logo and a smaller icon for the chat composer. The new starter prompt asks the agent to find the last confirmed decision and suggest the next step before editing your project.
 
-The ChatGPT plugin archive `project-resolver-plugin-v0.2.1.zip` contains both manifests and the `project-resolver` and `setup` skills. Import it through Plugin Creator if available on your account. Your client supplies model access, GitHub permissions and any tools for execution or delegation.
+If you have access to Plugin Creator, import `project-resolver-plugin-v0.2.2.zip` or use it to update your existing plugin. It includes the same `setup` and `project-resolver` skills as v0.2.1. The [latest plugin ZIP](https://github.com/TMCP-HUB/project-resolver/releases/latest/download/project-resolver-plugin.zip) tracks the current release.
