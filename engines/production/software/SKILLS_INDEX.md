@@ -27,6 +27,10 @@ This index is **engine-local**. Load only the smallest skill set for the selecte
   [Read skill](skills/playwright-dogfood-harness/SKILL.md)
 - `operational-auditing`
   [Read skill](skills/operational-auditing/SKILL.md)
+- `service-connection-setup`
+  [Read skill](skills/service-connection-setup/SKILL.md)
+- `transactional-mail-routing`
+  [Read skill](skills/transactional-mail-routing/SKILL.md)
 - `web-performance-engineering`
   [Read skill](skills/web-performance-engineering/SKILL.md)
 - `docs-assembly`
@@ -53,6 +57,8 @@ This index is **engine-local**. Load only the smallest skill set for the selecte
   [Read skill](skills/security-property-calibration/SKILL.md)
 - `async-lifetime-ownership`
   [Read skill](skills/async-lifetime-ownership/SKILL.md)
+
+Use `service-connection-setup` for provider onboarding and connection audits. Use `transactional-mail-routing` for sender verification, delivery, and inbound aliases with forwarding and private webhooks.
 
 UI workflow selection: `design-system-authoring` owns project tokens and design contracts; `frontend-art-direction` owns an in-scope new presentation concept or major visual redesign; `interface-design-refinement` owns bounded critique/polish of an existing UI; `purposeful-ui-animation` owns motion when it is actually in scope. External upstream skill references are lower-trust, optional methodology, not automatic installs, hooks or new acceptance gates. Use existing web QA for claim-specific runtime evidence.
 
